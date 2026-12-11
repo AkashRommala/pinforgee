@@ -15,9 +15,17 @@ button,input{font:inherit;color:inherit}
 .card{position:relative;overflow:hidden;background:var(--vffffff);border:1px solid var(--vb9dccb);border-radius:16px;box-shadow:0 6px 18px rgba(var(--shrgb),.06)}
 .dtri{position:absolute;right:0;bottom:0;width:96px;height:86px;background:var(--ve3f1eb);clip-path:polygon(100% 0,100% 100%,0 100%);pointer-events:none}
 .dcir{position:absolute;left:-36px;bottom:-34px;width:112px;height:62px;border-radius:50%;background:var(--ve3f1eb);pointer-events:none}
-@media (max-width:640px){.vf{padding:12px 16px 60px!important;gap:8px!important}.vt{font-size:16px!important}.bits{gap:1px!important}.bits span{font-size:9px!important}.vhide{display:none!important}.accp{margin-left:22px!important}.lside{max-width:none!important;order:2}.lmain{padding:24px 16px 40px!important}}
-@media (min-width:900px){.lsin{position:sticky;top:0;max-height:100vh;overflow-y:auto}.stick{position:sticky;top:20px}}
+
+
 [hidden]{display:none!important}
 .pf-tab[aria-pressed="true"]{background:var(--vffffff);color:var(--v10201a);font-weight:600;box-shadow:0 1px 2px rgba(var(--shrgb),.1)}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--v0e6b4f);outline-offset:2px}
-@media (max-width:640px){.pf-pad{padding-left:16px!important;padding-right:16px!important}h1{font-size:30px!important}}
+/* sizes that follow the width of the window (no rules for particular screens) */
+.accp{margin-left:clamp(22px,7vw,88px)!important;margin-right:clamp(12px,2vw,22px)!important}
+.lside{max-width:none!important}
+.lsin{position:sticky;top:0}
+.stick{position:sticky;top:20px}
+.bits{gap:clamp(1px,.35vw,3px)!important}
+.bits span,.vhide[style*="repeat(32"]>*{font-size:clamp(7px,1.8vw,12px)!important}
+/* the lesson video frame: 16:9 at least, taller when its text needs the room */
+.vbox{display:grid}.vbox::before{content:"";grid-area:1/1;padding-top:56.25%}.vbox>.vf{position:relative!important;inset:auto!important;grid-area:1/1;padding-bottom:4.5rem!important}   /* 72px, in rem so the fluid sizing leaves it alone: the bar is 54px */

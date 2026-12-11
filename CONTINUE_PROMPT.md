@@ -48,6 +48,7 @@ I am continuing a project called **PinForge**: a browser-based microcontroller s
 5. More chips and parts (for example DS18B20 1-wire).
 
 **Pitfalls learned (save yourself time)**
+- Responsive without breakpoints (11-12 Dec 2026, my request): no @media rules for screen sizes in the site. `fluid()` in build-site.js scales font sizes >= 26px and paddings/gaps >= 24px with clamp() (write rem when a size must stay fixed, it leaves rem alone); one shared header with a measure-and-collapse menu; sidebars use row-reverse + wrap so content comes first when stacked; tables get a `.pf-tw` scroll box.
 - Circuit view: at 100 % the fit box frames the board, parts, wires and labels (measured on screen, not selection marks) in the canvas's clear area; it refits on a circuit-pane resize, a board switch or a loaded circuit until the user zooms or pans (`CZ.user`). Tests that tap fixed circuit coordinates pin the board's own view first (see `tests/browser/b_wires.js`).
 - Preview: `node tools/build-preview.js <dir>` makes the relative-link copy that the claude.ai artifact preview needs; links with `?query` work there, the compile server does not.
 - The site and the simulator share the theme through `html[data-pf-theme]` and localStorage `pf-theme` (not `data-theme`: the claude.ai preview sets that one on every page it loads and used to undo the choice); canvas drawing that needs theme colours reads them at draw time (`laPal()` in `dock-logic.js`); SVG labels use CSS classes (`.plbl`, `.wsel`).

@@ -135,15 +135,38 @@ let pass = 0, fail = 0; const ck = (n, c, d) => { if (c) { pass++; console.log('
     ck('no script errors on any page', errs.length === 0, errs);
     await ctx.close();
 
-    // a phone: nothing scrolls sideways
-    const phone = await b.newContext({ viewport: { width: 390, height: 800 } }); await phone.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
-    const wide = [];
+    // any width, 320 to 1600 px: nothing scrolls sideways or sticks out, the header stays one line (all links, or the menu when they do not fit)
+    const rs = await b.newContext({ viewport: { width: 1280, height: 800 } }); await rs.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
+    const probs = [], modes = {};
     for (const p of ['/', '/courses/', '/courses/lpc1768/', '/courses/lpc1768/gpio/', '/courses/lpc1768/gpio/2-4/', '/courses/lpc1768/gpio/2-7/', '/community/', '/reference/', '/simulator/new/']) {
-      const x = await phone.newPage(); await x.goto(U(p));
-      const r = await x.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
-      if (r[0] > r[1]) wide.push(p + ' ' + r.join('>')); await x.close();
+      const x = await rs.newPage(); await x.goto(U(p));
+      for (let w = 320; w <= 1600; w += 40) {
+        await x.setViewportSize({ width: w, height: 800 }); await x.waitForTimeout(40);
+        const r = await x.evaluate(() => { const se = document.scrollingElement, cw = se.clientWidth, h = document.querySelector('[data-pf-header]'), o = {};
+          if (se.scrollWidth > cw + 1) o.sideways = se.scrollWidth;
+          if ([...document.querySelectorAll('.pf-body *')].some(e => { if (e.closest('[style*="overflow"], pre, .pf-tw, .pf-panel, [data-pf-nav]')) return false; const q = e.getBoundingClientRect(); return q.width > 0 && q.height > 0 && q.right > cw + 2 && getComputedStyle(e).position !== 'fixed'; })) o.sticksOut = true;
+          if (h) { const n = h.querySelector('[data-pf-nav]'), c = h.classList.contains('pf-compact'); o.mode = c ? 'menu' : 'links';
+            if (!c && n.scrollWidth > n.clientWidth + 1) o.navCut = true; if (h.scrollWidth > h.clientWidth + 1) o.headerOver = true; if (h.getBoundingClientRect().height > 80) o.headerTall = true; }
+          return o; });
+        const { mode, ...bad } = r; if (mode) (modes[p] = modes[p] || new Set()).add(mode);
+        if (Object.keys(bad).length) probs.push(p + ' @' + w + ' ' + JSON.stringify(bad));
+      }
+      await x.close();
     }
-    ck('phone (390 px): no page scrolls sideways', wide.length === 0, wide);
+    ck('any width 320-1600 px: no page scrolls sideways, nothing sticks out, the header stays on one line', probs.length === 0, probs.slice(0, 6));
+    ck('the header shows all its links when they fit and a menu when they do not (on every page)', Object.values(modes).every(m => m.has('links') && m.has('menu')), Object.fromEntries(Object.entries(modes).map(([k, v]) => [k, [...v]])));
+    { const x = await rs.newPage(); await x.setViewportSize({ width: 360, height: 700 }); await x.goto(U('/courses/lpc1768/'));
+      await x.click('[data-pf-menu]'); const open = await x.evaluate(() => [document.querySelector('[data-pf-header]').classList.contains('pf-open'), document.querySelector('[data-pf-menu]').getAttribute('aria-expanded'), [...document.querySelectorAll('.pf-panel a')].filter(a => a.offsetParent).map(a => a.textContent)]);
+      await x.keyboard.press('Escape'); const closed = await x.evaluate(() => !document.querySelector('[data-pf-header]').classList.contains('pf-open'));
+      await x.click('[data-pf-menu]'); await x.click('.pf-panel a[href="/community/"]'); await x.waitForURL(/community/);
+      ck('menu: opens with the links, Escape closes it, a link in it navigates', open[0] && open[1] === 'true' && open[2].join() === 'Courses,Simulator,Community,Reference,My learning' && closed, { open, closed });
+      const order = await x.evaluate(() => 0); await x.goto(U('/courses/lpc1768/gpio/2-4/'));
+      const first = await x.evaluate(() => { const m = document.querySelector('main.lmain').getBoundingClientRect(), s = document.querySelector('aside.lside').getBoundingClientRect(); return m.top < s.top; });
+      await x.setViewportSize({ width: 1400, height: 800 }); await x.waitForTimeout(100);
+      const side = await x.evaluate(() => { const m = document.querySelector('main.lmain').getBoundingClientRect(), s = document.querySelector('aside.lside').getBoundingClientRect(); return s.right <= m.left + 1 && Math.abs(s.top - m.top) < 2; });
+      ck('lesson page: the lesson comes before its lesson list when they stack, the list sits on the left when both fit', first && side, { first, side });
+      await x.close(); }
+    await rs.close();
   } finally { await b.close(); srv.kill(); }
   console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })().catch(e => { console.log('FAIL crashed:', e.message); process.exit(1); });

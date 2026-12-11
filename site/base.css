@@ -1,5 +1,9 @@
-/* PinForge website: rules every page shares (the colours are in theme.css above) */
+/* PinForge website: rules every page shares (the colours are in theme.css above).
+   Layouts adapt by themselves, without rules for particular screen sizes: rows wrap when there is no room, grids fit as many columns
+   as there is room for, big type and spacing scale with the window (tools/build-site.js turns them into clamp()), wide content
+   scrolls inside its own box, and the header moves its links into a menu when they do not fit on one line. */
 html,body{margin:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 [hidden]{display:none!important}
 html[data-pf-theme="dark"] .pf-moon,html:not([data-pf-theme="dark"]) .pf-sun{display:none}
 .pf-next{background:var(--vf4f7f5);border-radius:10px}
@@ -8,14 +12,30 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 #pf-toast.show{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){#pf-toast{transition:none}}
 
-/* New project dialog on small screens */
-@media (max-width: 760px) {
-  .pf-boards { grid-template-columns: 1fr !important; }
-  .pf-dlg { padding: 20px 16px !important; }
-}
+/* content never pushes the page sideways */
+.pf-body{overflow-x:clip;overflow-wrap:break-word}
+.pf-body img,.pf-body video{max-width:100%}
+.pf-body img:not([style*="height"]){height:auto}
+.pf-body pre{max-width:100%;overflow-x:auto}
+.pf-tw{max-width:100%;overflow-x:auto}.pf-tw>table{min-width:100%}
+.pf-body [style*="flex: 1 1"],.pf-body [style*="flex: 999 1"],.pf-body [style*="flex: 0 1"]{min-width:0}
+.pf-body h1,.pf-body h2{text-wrap:balance}
+.pf-pad{padding-left:clamp(16px,4vw,32px)!important;padding-right:clamp(16px,4vw,32px)!important}
+/* the New project dialog: board cards fit as many in a row as there is room for */
+.pf-boards{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))!important}
+.pf-dlg{padding:clamp(16px,3vw,28px)!important}
 
-/* phones: let wide design blocks shrink and keep big headings inside the screen */
-@media (max-width: 600px) {
-  .pf-body h1 { font-size: 34px !important; letter-spacing: -.6px !important; }
-  .pf-body [style*="flex: 1 1"], .pf-body [style*="flex: 999 1"] { min-width: 0; }
-}
+/* the header: one line when everything fits; otherwise (class pf-compact, set by the measuring script under it) the links move into a menu */
+[data-pf-header]{position:relative;z-index:40;min-height:64px;display:flex;align-items:center;flex-wrap:nowrap;gap:8px;padding:0 clamp(16px,4vw,32px);background:var(--vffffff);border-bottom:1px solid var(--vdce4e0);box-sizing:border-box}
+[data-pf-header]>a:first-child{flex:none;margin-right:clamp(8px,2vw,24px)!important}
+[data-pf-nav]{display:flex;align-items:stretch;align-self:stretch;min-width:0;overflow:hidden;flex:0 1 auto}
+[data-pf-nav] .nl{white-space:nowrap}
+[data-pf-header] .pf-hx,[data-pf-header] [data-pf-toggle]{flex:none;white-space:nowrap}
+.pf-menu{display:none;flex:none;width:38px;height:38px;align-items:center;justify-content:center;border:1px solid var(--vdce4e0);border-radius:8px;background:var(--vffffff);color:var(--v10201a);cursor:pointer;padding:0}
+.pf-panel{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:2px;padding:8px clamp(16px,4vw,32px) 16px;background:var(--vffffff);border-bottom:1px solid var(--vdce4e0);box-shadow:0 12px 24px rgba(var(--shrgb),.12)}
+.pf-panel a{display:flex;align-items:center;min-height:46px;padding:0 12px;border-radius:8px;color:var(--v10201a);text-decoration:none;font:500 16px/1.2 Inter,system-ui,sans-serif}
+.pf-panel a:hover,.pf-panel a[aria-current]{background:var(--ve3f1eb);color:var(--v0a4f3b)}
+.pf-panel a.pf-cta{margin-top:8px;justify-content:center;background:var(--v0e6b4f);color:var(--vffffff);font-weight:600}
+.pf-compact [data-pf-nav],.pf-compact .pf-hx{display:none!important}
+.pf-compact .pf-menu{display:inline-flex}
+.pf-compact.pf-open .pf-panel{display:flex}

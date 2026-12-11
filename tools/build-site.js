@@ -16,8 +16,44 @@ const written = [];
 const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">';
 // sets the theme before the page paints: the saved choice, else the system setting
 const THEME_JS = "<script>(function(){var t;try{t=localStorage.getItem('pf-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-pf-theme',t)})()</script>";
+// ---------- fluid sizing: no layout is written for a particular screen. Big type, padding and gaps scale with the window width between a
+// floor (on a narrow phone) and the designed size (on a wide screen), so every page adapts to whatever it is shown on.
+const lerp = (N, lo) => { const k = (N - lo) / (1280 - 360), b = lo - k * 360; return `clamp(${lo}px, ${+(k * 100).toFixed(3)}vw + ${+b.toFixed(2)}px, ${N}px)`; };
+function fluid(css) {
+  return css
+    .replace(/(font-size\s*:\s*)(\d+(?:\.\d+)?)px/g, (m, a, n) => +n >= 26 ? a + lerp(+n, Math.max(22, Math.round(n * 0.62))) : m)
+    .replace(/((?:padding(?:-(?:top|right|bottom|left|inline|block))?|(?:row-|column-)?gap)\s*:\s*)([^;"}!]+)/g,
+      (m, a, v) => a + v.replace(/(^|[\s,(])(\d+)px/g, (x, p, n) => +n >= 24 ? p + lerp(+n, Math.max(12, Math.round(n / 2))) : x));
+}
+// ---------- the header of every page. When its links do not fit on one line (measured in the page, whatever the screen), they move into a menu.
+const HEADER_LOGO = HEADER.match(/<a href="\/"[\s\S]*?<\/a>/)[0], HEADER_THEME = HEADER.match(/<button type="button" data-pf-toggle[\s\S]*?<\/button>/)[0];
+const HEADER_LEARN = HEADER.match(/<a href="#" style="display: inline-flex; align-items: center; gap: 10px; font-weight: 500[\s\S]*?My learning<\/a>/)[0];
+const NAV = [['courses', '/courses/', 'Courses'], ['simulator', '/simulator/new/', 'Simulator'], ['community', '/community/', 'Community'], ['reference', '/reference/', 'Reference']];
+const HEADER_FIT_JS = "<script>(function(){function fit(){var hs=document.querySelectorAll('[data-pf-header]');for(var i=0;i<hs.length;i++){var h=hs[i],n=h.querySelector('[data-pf-nav]');h.classList.remove('pf-compact');if(h.scrollWidth>h.clientWidth+1||n.scrollWidth>n.clientWidth+1)h.classList.add('pf-compact');else h.classList.remove('pf-open')}}window.pfHeaderFit=fit;fit();var t;addEventListener('resize',function(){cancelAnimationFrame(t);t=requestAnimationFrame(fit)});addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})()</script>";
+function siteHeader(active, variant) {
+  const links = NAV.map(([k, href, label]) => `<a class="nl" href="${href}"${k === active ? ' aria-current="page" style="color: var(--v10201a); box-shadow: inset 0 -3px 0 var(--v0e6b4f)"' : ''}>${label}</a>`).join('\n');
+  const extras = variant === 'learn' ? HEADER_LEARN.replace('<a href="#" style="', '<a href="#" class="pf-hx" style="')
+    : `<a class="pf-hx" href="#" style="color: var(--v33453e); text-decoration: none; font-weight: 500; padding: 0 12px; white-space: nowrap">Log in</a>\n<a class="pf-hx btn bp" href="/simulator/new/" style="height: 40px; font-size: 14px">Start free</a>`;
+  const panel = NAV.map(([k, href, label]) => `<a href="${href}"${k === active ? ' aria-current="page"' : ''}>${label}</a>`).join('') +
+    (variant === 'learn' ? '<a href="#">My learning</a>' : '<a href="#">Log in</a><a class="pf-cta" href="/simulator/new/">Start free</a>');
+  return `<header data-pf-header>
+${HEADER_LOGO}
+<nav data-pf-nav aria-label="Main">
+${links}
+</nav>
+<div style="flex: 1"></div>
+${HEADER_THEME}
+${extras}
+<button type="button" class="pf-menu" data-pf-menu aria-expanded="false" aria-controls="pf-panel" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12"/></svg></button>
+<nav class="pf-panel" id="pf-panel" aria-label="Menu">${panel}</nav>
+</header>
+${HEADER_FIT_JS}`;
+}
 function page(out, { title, css, bg, body, data, desc }) {
-  const pageCss = css.map(c => read('css/' + c + '.css')).join('\n') + (bg ? `\nhtml,body{background:${bg}}` : '');
+  const pageCss = fluid(css.map(c => read('css/' + c + '.css')).join('\n')) + (bg ? `\nhtml,body{background:${bg}}` : '');
+  body = body.replace(/style="([^"]*)"/g, (m, st) => 'style="' + fluid(st) + '"');
+  // a table wider than the screen scrolls sideways in its own box (its words stay whole)
+  body = body.replace(/<table\b/g, '<div class="pf-tw"><table').replace(/<\/table>/g, '</table></div>');
   const html = `<!doctype html>
 <html lang="en">
 <head>
@@ -172,7 +208,7 @@ ${started ? bar('course:' + c.slug, c.lessons, '{d} of {t} done', 'display: none
   }).join('\n\n');
   const tabs = DATA.tabs.map((t, i) => `<button type="button" class="seg pf-tab" data-cat="${t.cat}" aria-pressed="${i === 0}">${esc(t.label)}</button>`).join('\n');
   const labs = DATA.shortLabs.map((l, i) => `<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 14px 18px${i ? '; border-top: 1px solid var(--veef3f0)' : ''}"><span class="tag" style="width: 70px; justify-content: center">${esc(l.tag)}</span><b style="flex: 1 1 260px; font-weight: 500">${esc(l.title)}</b><span style="color: var(--v4b5b55); font-size: 14px; width: 130px">${esc(l.board)}</span><a href="/simulator/?problem=${l.problem}" style="font-weight: 600; font-size: 14px">Open lab →</a></div>`).join('\n');
-  const body = `${HEADER}
+  const body = `${siteHeader('courses', 'learn')}
 
 <section style="background: var(--vffffff); border-bottom: 1px solid var(--vdce4e0)">
 <div class="pf-pad" style="max-width: 1312px; margin: 0 auto; padding: 44px 32px 32px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 24px">
@@ -286,7 +322,7 @@ ${side}
 </main>`;
   }
   page(`courses/${c.slug}/index.html`, { title: `${c.title} · PinForge`, css: ['courses'], bg: 'var(--vf6f8f7)', desc: c.intro || c.card,
-    body: wrap(`${HEADER}\n${header}\n\n${main}\n\n${FOOTER}`), data: c.modules.length ? { course: courseData(c), page: 'course' } : null });
+    body: wrap(`${siteHeader('courses', 'learn')}\n${header}\n\n${main}\n\n${FOOTER}`), data: c.modules.length ? { course: courseData(c), page: 'course' } : null });
 }
 
 // ---------- a module page ----------
@@ -345,7 +381,7 @@ ${steps}
 ${side}
 </main>`;
   page(`courses/${c.slug}/${m.slug}/index.html`, { title: `Module ${m.n}: ${m.title} · ${c.title} · PinForge`, css: ['courses'], bg: 'var(--vf6f8f7)', desc: m.desc,
-    body: wrap(`${HEADER}\n${header}\n\n${main}\n\n${FOOTER}`), data: { course: courseData(c), page: 'module', module: m.n } });
+    body: wrap(`${siteHeader('courses', 'learn')}\n${header}\n\n${main}\n\n${FOOTER}`), data: { course: courseData(c), page: 'module', module: m.n } });
 }
 
 // ---------- a lesson page ----------
@@ -382,7 +418,7 @@ ${m.free ? `<div style="background: var(--vffffff); border-radius: 12px; padding
 <span class="mono" style="font-size: 14px; color: var(--v9fd8b9)">${esc(c.board)} · Module ${m.n} · ${L.n}</span>
 <span class="vt" style="font-family: Archivo, sans-serif; font-size: 30px; font-weight: 700; line-height: 1.2">${esc(L.title)}</span>
 </div>`;
-    media = `<div style="position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: var(--invbg); color: var(--invtx)">
+    media = `<div class="vbox" style="position: relative; border-radius: 16px; overflow: hidden; background: var(--invbg); color: var(--invtx)">
 ${frame}
 <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 54px; display: flex; align-items: center; gap: 10px; padding: 0 16px; background: rgba(0,0,0,.5); color: #ffffff; font-size: 13.5px"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6.2"></circle><path d="M6.6 5.6v4.8L10.4 8z"></path></svg><span>Video coming soon</span><span class="mono" style="margin-left: auto; opacity: .8">${L.minutes} min</span></div>
 </div>`;
@@ -414,7 +450,7 @@ ${nextLink}
 </div>
 </main>`;
   page(`courses/${c.slug}/${m.slug}/${lessonSlug(L.n)}/index.html`, { title: `${L.n} ${L.title} · ${c.title} · PinForge`, css: ['courses'], bg: 'var(--vf6f8f7)', desc: L.intro || m.desc,
-    body: wrap(`${HEADER}\n<div style="display: flex; flex-wrap: wrap; align-items: stretch">\n${side}\n${main}\n</div>\n\n${FOOTER}`), data: { course: courseData(c), page: 'lesson', module: m.n, lesson: L.n } });
+    body: wrap(`${siteHeader('courses', 'learn')}\n<div style="display: flex; flex-direction: row-reverse; flex-wrap: wrap; align-items: stretch">\n${main}\n${side}\n</div>\n\n${FOOTER}`), data: { course: courseData(c), page: 'lesson', module: m.n, lesson: L.n } });
 }
 
 // ---------- fixed pages ----------
@@ -428,7 +464,7 @@ function homeCourseCards() {
   }).join('\n');
 }
 function staticPage(name, out) {
-  const src = read('pages/' + name + '.html').replace('{{homeCourses}}', () => homeCourseCards());
+  const src = read('pages/' + name + '.html').replace('{{homeCourses}}', () => homeCourseCards()).replace(/\{\{header:(\w*):(\w+)\}\}/, (m, a, v) => siteHeader(a, v));
   const meta = k => (src.match(new RegExp(`<!-- ${k}: (.*?) -->`)) || [])[1];
   const body = src.replace(/<!--.*?-->\n/g, '');
   page(out, { title: meta('title'), css: [meta('css')], bg: meta('bg'), body, data: name === 'new' ? { examples: examplesIndex() } : null });

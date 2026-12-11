@@ -219,6 +219,21 @@
     pick(board);
   }
 
+  // ---------- the header menu (shown when the links do not fit on one line; see the measuring script under the header) ----------
+  function menuOpen(h, open) {
+    h.classList.toggle('pf-open', open);
+    var b = h.querySelector('[data-pf-menu]'); if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-pf-menu]') : null;
+    all('[data-pf-header].pf-open').forEach(function (h) { if (!h.contains(e.target) || (e.target.closest && e.target.closest('.pf-panel a'))) menuOpen(h, false); });
+    if (b) { var h = b.closest('[data-pf-header]'); menuOpen(h, !h.classList.contains('pf-open')); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    all('[data-pf-header].pf-open').forEach(function (h) { menuOpen(h, false); var b = h.querySelector('[data-pf-menu]'); if (b) b.focus(); });
+  });
+
   // ---------- clicks ----------
   document.addEventListener('click', function (e) {
     var t = e.target.closest ? e.target.closest('[data-pf-toggle], [data-acc], [data-acc-all], .pf-tab, [data-markdone], [data-soon], a[href="#"]') : null;

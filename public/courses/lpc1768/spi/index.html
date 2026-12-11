@@ -27,20 +27,29 @@ button,input{font:inherit;color:inherit}
 .card{position:relative;overflow:hidden;background:var(--vffffff);border:1px solid var(--vb9dccb);border-radius:16px;box-shadow:0 6px 18px rgba(var(--shrgb),.06)}
 .dtri{position:absolute;right:0;bottom:0;width:96px;height:86px;background:var(--ve3f1eb);clip-path:polygon(100% 0,100% 100%,0 100%);pointer-events:none}
 .dcir{position:absolute;left:-36px;bottom:-34px;width:112px;height:62px;border-radius:50%;background:var(--ve3f1eb);pointer-events:none}
-@media (max-width:640px){.vf{padding:12px 16px 60px!important;gap:8px!important}.vt{font-size:16px!important}.bits{gap:1px!important}.bits span{font-size:9px!important}.vhide{display:none!important}.accp{margin-left:22px!important}.lside{max-width:none!important;order:2}.lmain{padding:24px 16px 40px!important}}
-@media (min-width:900px){.lsin{position:sticky;top:0;max-height:100vh;overflow-y:auto}.stick{position:sticky;top:20px}}
+
+
 [hidden]{display:none!important}
 .pf-tab[aria-pressed="true"]{background:var(--vffffff);color:var(--v10201a);font-weight:600;box-shadow:0 1px 2px rgba(var(--shrgb),.1)}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--v0e6b4f);outline-offset:2px}
-@media (max-width:640px){.pf-pad{padding-left:16px!important;padding-right:16px!important}h1{font-size:30px!important}}
+/* sizes that follow the width of the window (no rules for particular screens) */
+.accp{margin-left:clamp(22px,7vw,88px)!important;margin-right:clamp(12px,2vw,22px)!important}
+.lside{max-width:none!important}
+.lsin{position:sticky;top:0}
+.stick{position:sticky;top:20px}
+.bits{gap:clamp(1px,.35vw,3px)!important}
+.bits span,.vhide[style*="repeat(32"]>*{font-size:clamp(7px,1.8vw,12px)!important}
+/* the lesson video frame: 16:9 at least, taller when its text needs the room */
+.vbox{display:grid}.vbox::before{content:"";grid-area:1/1;padding-top:56.25%}.vbox>.vf{position:relative!important;inset:auto!important;grid-area:1/1;padding-bottom:4.5rem!important}   /* 72px, in rem so the fluid sizing leaves it alone: the bar is 54px */
+
 html,body{background:var(--vf6f8f7)}</style>
 </head>
 <body>
 <div class="pf-body">
 <div class="pf-page" style="width: 100%; min-height: 100vh; background: var(--vf6f8f7); color: var(--v10201a); font-family: Inter, system-ui, sans-serif">
-<header class="pf-pad" style="min-height: 68px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 0 32px; background: var(--vffffff); border-bottom: 1px solid var(--vdce4e0)">
+<header data-pf-header>
 <a href="/" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--v10201a); margin-right: 24px"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" style="fill: var(--v0e6b4f)"></rect><rect x="10" y="10" width="12" height="12" rx="2" fill="none" stroke-width="2" style="stroke: var(--vffffff)"></rect><path d="M13 5v4M19 5v4M13 23v4M19 23v4M5 13h4M5 19h4M23 13h4M23 19h4" stroke-width="1.8" stroke-linecap="round" style="stroke: var(--vffffff)"></path><circle cx="16" cy="16" r="2.2" style="fill: var(--ve08a4a)"></circle></svg><span style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 21px; letter-spacing: -.3px">PinForge</span></a>
-<nav style="display: flex; flex-wrap: wrap; align-items: stretch; min-height: 68px" aria-label="Main">
+<nav data-pf-nav aria-label="Main">
 <a class="nl" href="/courses/" aria-current="page" style="color: var(--v10201a); box-shadow: inset 0 -3px 0 var(--v0e6b4f)">Courses</a>
 <a class="nl" href="/simulator/new/">Simulator</a>
 <a class="nl" href="/community/">Community</a>
@@ -48,16 +57,18 @@ html,body{background:var(--vf6f8f7)}</style>
 </nav>
 <div style="flex: 1"></div>
 <button type="button" data-pf-toggle="" aria-label="Switch theme" style="width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--bd); border-radius: 8px; background: var(--sf); color: var(--tx); box-sizing: border-box; cursor: pointer; padding: 0"><svg class="pf-moon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13.2 9.6A5.5 5.5 0 0 1 6.4 2.8 5.5 5.5 0 1 0 13.2 9.6z"></path></svg><svg class="pf-sun" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><path d="M8 1.5v1.8M8 12.7v1.8M1.5 8h1.8M12.7 8h1.8M3.4 3.4l1.3 1.3M11.3 11.3l1.3 1.3M3.4 12.6l1.3-1.3M11.3 4.7l1.3-1.3"></path></svg></button>
-<a href="#" style="display: inline-flex; align-items: center; gap: 10px; font-weight: 500; color: var(--v33453e); text-decoration: none; margin-left: 8px"><span style="width: 34px; height: 34px; border-radius: 50%; background: var(--ve3f1eb); color: var(--v0a4f3b); display: inline-flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="5.5" r="2.8"></circle><path d="M2.8 14c.6-2.8 2.7-4.2 5.2-4.2s4.6 1.4 5.2 4.2"></path></svg></span>My learning</a>
+<a href="#" class="pf-hx" style="display: inline-flex; align-items: center; gap: 10px; font-weight: 500; color: var(--v33453e); text-decoration: none; margin-left: 8px"><span style="width: 34px; height: 34px; border-radius: 50%; background: var(--ve3f1eb); color: var(--v0a4f3b); display: inline-flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="5.5" r="2.8"></circle><path d="M2.8 14c.6-2.8 2.7-4.2 5.2-4.2s4.6 1.4 5.2 4.2"></path></svg></span>My learning</a>
+<button type="button" class="pf-menu" data-pf-menu aria-expanded="false" aria-controls="pf-panel" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12"/></svg></button>
+<nav class="pf-panel" id="pf-panel" aria-label="Menu"><a href="/courses/" aria-current="page">Courses</a><a href="/simulator/new/">Simulator</a><a href="/community/">Community</a><a href="/reference/">Reference</a><a href="#">My learning</a></nav>
 </header>
-
+<script>(function(){function fit(){var hs=document.querySelectorAll('[data-pf-header]');for(var i=0;i<hs.length;i++){var h=hs[i],n=h.querySelector('[data-pf-nav]');h.classList.remove('pf-compact');if(h.scrollWidth>h.clientWidth+1||n.scrollWidth>n.clientWidth+1)h.classList.add('pf-compact');else h.classList.remove('pf-open')}}window.pfHeaderFit=fit;fit();var t;addEventListener('resize',function(){cancelAnimationFrame(t);t=requestAnimationFrame(fit)});addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})()</script>
 <section style="background: var(--vffffff); border-bottom: 1px solid var(--vdce4e0)">
-<div class="pf-pad" style="max-width: 1312px; margin: 0 auto; padding: 22px 32px 34px; display: flex; flex-direction: column; gap: 22px">
+<div class="pf-pad" style="max-width: 1312px; margin: 0 auto; padding: 22px clamp(16px, 1.739vw + 9.74px, 32px) clamp(17px, 1.848vw + 10.35px, 34px); display: flex; flex-direction: column; gap: 22px">
 <nav class="crumb" aria-label="Breadcrumb"><a href="/courses/">Courses</a><span aria-hidden="true">›</span><a href="/courses/lpc1768/">LPC1768 from the registers up</a><span aria-hidden="true">›</span><span aria-current="page" style="color: var(--v10201a)">Module 9: SPI with SSP0 and SSP1</span></nav>
-<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 24px 32px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: clamp(12px, 1.304vw + 7.3px, 24px) clamp(16px, 1.739vw + 9.74px, 32px)">
 <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
 <span data-mchip="9" style="display: flex; flex-wrap: wrap; gap: 6px"><span class="tag">Module 9 of 10</span><span class="chip" style="background: var(--vf7ebe1); color: var(--v8a4a1c)"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"></rect><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"></path></svg>Paid</span></span>
-<h1 class="hd" style="font-size: 40px; letter-spacing: -.8px">SPI with SSP0 and SSP1</h1>
+<h1 class="hd" style="font-size: clamp(25px, 1.63vw + 19.13px, 40px); letter-spacing: -.8px">SPI with SSP0 and SSP1</h1>
 <p style="margin: 0; color: var(--v4b5b55); font-size: 17px; line-height: 1.6; max-width: 720px">A shift register, a display and flash memory over SSP.</p>
 <span style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: var(--v33453e)"><span>6 videos</span><span>2 labs</span><span>1 h 41 min</span></span>
 
@@ -71,12 +82,12 @@ html,body{background:var(--vf6f8f7)}</style>
 </div>
 </section>
 
-<main class="pf-pad" style="max-width: 1312px; margin: 0 auto; padding: 48px 32px 64px; display: flex; flex-wrap: wrap; align-items: stretch; gap: 32px">
+<main class="pf-pad" style="max-width: 1312px; margin: 0 auto; padding: clamp(24px, 2.609vw + 14.61px, 48px) clamp(16px, 1.739vw + 9.74px, 32px) clamp(32px, 3.478vw + 19.48px, 64px); display: flex; flex-wrap: wrap; align-items: stretch; gap: clamp(16px, 1.739vw + 9.74px, 32px)">
 <div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
 <div style="display: flex; flex-direction: column; gap: 12px; max-width: 680px">
 <span class="kick"><span style="width: 28px; height: 2px; background: var(--v0e6b4f)"></span>Module lessons</span>
-<h2 class="hd" style="font-size: 36px; letter-spacing: -.8px; line-height: 1.15; color: var(--v0a4f3b)">Learn SPI with SSP0 and SSP1, step by step.</h2>
+<h2 class="hd" style="font-size: clamp(22px, 1.522vw + 16.52px, 36px); letter-spacing: -.8px; line-height: 1.15; color: var(--v0a4f3b)">Learn SPI with SSP0 and SSP1, step by step.</h2>
 <p style="margin: 0; font-size: 16px; line-height: 1.6; color: var(--v4b5b55)">Open a step to see its videos and labs. Finish the steps in order for the best results.</p>
 </div>
 <button type="button" data-acc-all class="btn" style="height: 38px; border: 1px solid var(--vb9dccb); background: var(--vffffff); color: var(--v0a4f3b); cursor: pointer">Expand all</button>
@@ -158,7 +169,7 @@ html,body{background:var(--vf6f8f7)}</style>
 <aside style="flex: 1 1 300px; max-width: 400px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 
 
-<div class="card" style="padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 12px">
+<div class="card" style="padding: 22px clamp(12px, 1.304vw + 7.3px, 24px) clamp(13px, 1.413vw + 7.91px, 26px); display: flex; flex-direction: column; gap: 12px">
 <span class="dtri" aria-hidden="true" style="width: 64px; height: 56px"></span>
 <h3 style="margin: 0; font-size: 17px; color: var(--v0a4f3b); position: relative">After this module</h3>
 <div style="position: relative; display: flex; flex-direction: column; gap: 10px"><a href="/courses/lpc1768/dma/" style="font-size: 14px; font-weight: 600">Next: Module 10. GPDMA →</a></div>
@@ -167,7 +178,7 @@ html,body{background:var(--vf6f8f7)}</style>
 </aside>
 </main>
 
-<footer style="background: var(--vffffff); border-top: 1px solid var(--vdce4e0)"><div class="pf-pad" style="max-width: 1312px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; gap: 24px; color: var(--v4b5b55); font-size: 14px"><span style="font-family: Archivo, sans-serif; font-weight: 800; color: var(--v10201a)">PinForge</span><a href="/courses/" style="color: var(--v4b5b55); text-decoration: none">Courses</a><a href="/simulator/new/" style="color: var(--v4b5b55); text-decoration: none">Simulator</a><a href="/community/" style="color: var(--v4b5b55); text-decoration: none">Community</a><a href="/reference/" style="color: var(--v4b5b55); text-decoration: none">Reference</a><span style="margin-left: auto">© 2026 PinForge</span></div></footer>
+<footer style="background: var(--vffffff); border-top: 1px solid var(--vdce4e0)"><div class="pf-pad" style="max-width: 1312px; margin: 0 auto; padding: clamp(12px, 1.304vw + 7.3px, 24px) clamp(16px, 1.739vw + 9.74px, 32px); display: flex; flex-wrap: wrap; gap: clamp(12px, 1.304vw + 7.3px, 24px); color: var(--v4b5b55); font-size: 14px"><span style="font-family: Archivo, sans-serif; font-weight: 800; color: var(--v10201a)">PinForge</span><a href="/courses/" style="color: var(--v4b5b55); text-decoration: none">Courses</a><a href="/simulator/new/" style="color: var(--v4b5b55); text-decoration: none">Simulator</a><a href="/community/" style="color: var(--v4b5b55); text-decoration: none">Community</a><a href="/reference/" style="color: var(--v4b5b55); text-decoration: none">Reference</a><span style="margin-left: auto">© 2026 PinForge</span></div></footer>
 
 </div>
 </div>
