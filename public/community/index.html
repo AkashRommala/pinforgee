@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Community projects · PinForge</title>
+<script>(function(){var t;try{t=localStorage.getItem('pf-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-pf-theme',t)})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.pf-body,.pf-body{margin:0}.pf-body{background:var(--vf6f8f7)}
+a{color:var(--v0e6b4f)}a:hover{color:var(--v0a4f3b)}
+button,input{font:inherit;color:inherit}
+.nl{display:flex;align-items:center;padding:0 14px;color:var(--v33453e);text-decoration:none;font-weight:500;font-size:15px}
+.btn{height:42px;display:inline-flex;align-items:center;gap:8px;padding:0 18px;border-radius:9px;font-weight:600;text-decoration:none;font-size:14.5px;box-sizing:border-box}
+.card{background:var(--vffffff);border:1px solid var(--vdce4e0);border-radius:14px;overflow:hidden;color:var(--v10201a);display:flex;flex-direction:column}
+.th{height:176px;background-color:var(--veef3f0);background-image:radial-gradient(var(--vcbd8d1) 1px,transparent 1.2px);background-size:16px 16px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--vdce4e0)}
+.tag{height:24px;display:inline-flex;align-items:center;padding:0 9px;border-radius:6px;background:var(--veef3f0);color:var(--v33453e);font-size:12.5px}
+.av{width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:600}
+.sm{height:34px;display:inline-flex;align-items:center;gap:6px;padding:0 12px;border-radius:8px;font-weight:600;font-size:13.5px;text-decoration:none;box-sizing:border-box}
+.tab{display:flex;align-items:center;height:44px;padding:0 4px;margin-right:20px;color:var(--v4b5b55);text-decoration:none;font-weight:500}
+
+html,body{background:var(--vf6f8f7)}</style>
+</head>
+<body>
+<div class="pf-body">
+<div class="pf-page" style="width: 100%; min-height: 1500px; background: var(--vf6f8f7); color: var(--v10201a); font-family: Inter, system-ui, sans-serif; font-size: 15px">
+
+<header style="min-height: 68px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 0 32px; background: var(--vffffff); border-bottom: 1px solid var(--vdce4e0)">
+<a href="/" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--v10201a); margin-right: 24px"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" style="fill: var(--v0e6b4f)"></rect><rect x="10" y="10" width="12" height="12" rx="2" fill="none" stroke-width="2" style="stroke: var(--vffffff)"></rect><path d="M13 5v4M19 5v4M13 23v4M19 23v4M5 13h4M5 19h4M23 13h4M23 19h4" stroke-width="1.8" stroke-linecap="round" style="stroke: var(--vffffff)"></path><circle cx="16" cy="16" r="2.2" style="fill: var(--ve08a4a)"></circle></svg><span style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 21px; letter-spacing: -.3px">PinForge</span></a>
+<nav style="display: flex; flex-wrap: wrap; align-items: stretch; min-height: 68px" aria-label="Main">
+<a class="nl" href="/courses/">Courses</a>
+<a class="nl" href="/simulator/new/">Simulator</a>
+<a class="nl" href="/community/" style="color: var(--v10201a); box-shadow: inset 0 -3px 0 var(--v0e6b4f)">Community</a>
+<a class="nl" href="/reference/">Reference</a>
+</nav>
+<div style="flex: 1"></div><button data-pf-toggle="" aria-label="Switch theme" style="width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--bd); border-radius: 8px; background: var(--sf); color: var(--tx); cursor: pointer; padding: 0"><svg class="pf-moon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13.2 9.6A5.5 5.5 0 0 1 6.4 2.8 5.5 5.5 0 1 0 13.2 9.6z"></path></svg><svg class="pf-sun" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><path d="M8 1.5v1.8M8 12.7v1.8M1.5 8h1.8M12.7 8h1.8M3.4 3.4l1.3 1.3M11.3 11.3l1.3 1.3M3.4 12.6l1.3-1.3M11.3 4.7l1.3-1.3"></path></svg></button>
+<a href="#" style="color: var(--v33453e); text-decoration: none; font-weight: 500; padding: 0 12px">Log in</a>
+<a class="btn" href="/simulator/new/" style="height: 40px; font-size: 14px; background: var(--v0e6b4f); color: var(--vffffff)">Start free</a>
+</header>
+
+<section style="background: var(--vffffff); border-bottom: 1px solid var(--vdce4e0)">
+<div style="max-width: 1312px; margin: 0 auto; padding: 44px 32px 0; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 24px">
+<div style="flex: 1 1 560px; display: flex; flex-direction: column; gap: 10px"><h1 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 40px; letter-spacing: -.8px">Community projects</h1><p style="margin: 0; color: var(--v4b5b55); font-size: 17px; line-height: 1.6">Open any project in the simulator, run it, then remix it into your own.</p></div>
+<div style="display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px; border: 1px solid var(--vc5d3cc); border-radius: 10px; background: var(--vf6f8f7); flex: 0 1 300px"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke-width="1.5" aria-hidden="true" style="stroke: var(--v4b5b55)"><circle cx="7" cy="7" r="4.2"></circle><path d="M10.2 10.2l3.6 3.6"></path></svg><label for="ps" style="position: absolute; left: -9999px">Search projects</label><input id="ps" type="text" placeholder="Search projects or parts" style="flex: 1; min-width: 0; border: 0; background: transparent; outline: none; font-size: 15px"></div>
+<a class="btn" href="/simulator/new/" style="background: var(--v0e6b4f); color: var(--vffffff)"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke-width="2" aria-hidden="true" style="stroke: var(--vffffff)"><path d="M8 3v10M3 8h10"></path></svg>Share a project</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center">
+<a class="tab" href="#" style="color: var(--v10201a); box-shadow: inset 0 -3px 0 var(--v0e6b4f)">Staff picks</a><a class="tab" href="#">Newest</a><a class="tab" href="#">Most remixed</a>
+<div style="flex: 1"></div>
+<span style="display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 8px"><span class="tag" style="background: var(--invbg); color: var(--invtx)">All boards</span><span class="tag">Blue Pill</span><span class="tag">LPC1768</span><span class="tag">Displays</span><span class="tag">Sensors</span><span class="tag">I²C</span><span class="tag">SPI</span></span>
+</div>
+</div>
+</section>
+
+<div style="max-width: 1312px; margin: 0 auto; padding: 32px 32px 56px; display: flex; flex-direction: column; gap: 28px">
+
+<article class="card" style="flex-direction: row; flex-wrap: wrap">
+<div class="th" style="flex: 1 1 520px; height: auto; min-height: 340px; border-bottom: 0; border-right: 1px solid var(--vdce4e0)"><img src="/assets/img/ex-lpc-spi-tft.png" alt="LPC1768 driving an ST7735 TFT showing colour bars and the word PINFORGE" style="max-height: 316px"></div>
+<div style="flex: 1 1 420px; padding: 30px 32px; display: flex; flex-direction: column; gap: 14px">
+<span style="align-self: flex-start; height: 26px; display: inline-flex; align-items: center; padding: 0 10px; border-radius: 6px; background: var(--vf7ebe1); color: var(--v8a4a1c); font-size: 13px; font-weight: 600">Staff pick</span>
+<h2 style="margin: 0; font-family: Archivo, sans-serif; font-size: 28px; letter-spacing: -.4px">TFT test pattern over SPI</h2>
+<span style="display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--v33453e)"><span class="av" style="background: var(--ve3f1eb); color: var(--v0a4f3b)">MK</span>meera_k</span>
+<p style="margin: 0; color: var(--v4b5b55); line-height: 1.6">Colour bars, text and an animation on an ST7735 1.8″ TFT, driven by SSP0 on the LPC1768. A clean starting point for any display project.</p>
+<span style="display: flex; flex-wrap: wrap; gap: 6px"><span class="tag">LPC1768</span><span class="tag">SSP0</span><span class="tag">ST7735</span></span>
+<span style="font-size: 13.5px; color: var(--v4b5b55)">Remixed from the example “LPC1768 SPI (SSP0): ST7735 1.8″ TFT, colour bars, text and an animation”</span>
+<span style="display: flex; gap: 10px; margin-top: 6px"><a class="btn" href="/simulator/?example=lpc_spi_tft" style="background: var(--v0e6b4f); color: var(--vffffff)"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5l9 5.5-9 5.5z" style="fill: var(--vffffff)"></path></svg>Run in simulator</a><a class="btn" href="/simulator/new/?example=lpc_spi_tft" style="border: 1px solid var(--vc5d3cc); color: var(--v10201a); background: var(--vffffff)">Remix</a></span>
+</div>
+</article>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 20px">
+<article class="card"><div class="th"><img src="/assets/img/ex-hcsr04-distance.svg" alt="HC-SR04 sensor on a Blue Pill" style="max-height: 160px"></div><div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px"><b style="font-size: 17px">Parking distance alarm</b><span style="display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--v33453e)"><span class="av" style="background: var(--ve8eefc); color: var(--v1e3a8a)">AD</span>arjun.dev<span style="color: var(--v4b5b55)">· Blue Pill</span></span><span style="display: flex; gap: 6px"><span class="tag">HC-SR04</span><span class="tag">TIM2</span></span><span style="display: flex; gap: 8px; margin-top: 4px"><a class="sm" href="/simulator/?example=hcsr04_distance" style="background: var(--ve3f1eb); color: var(--v0a4f3b)">Run</a><a class="sm" href="/simulator/new/?example=hcsr04_distance" style="border: 1px solid var(--vc5d3cc); color: var(--v10201a)">Remix</a></span></div></article>
+<article class="card"><div class="th"><img src="/assets/img/ex-ds3231-lcd-clock.svg" alt="DS3231 clock on an I2C LCD" style="max-height: 160px; max-width: 92%"></div><div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px"><b style="font-size: 17px">Desk clock with a DS3231</b><span style="display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--v33453e)"><span class="av" style="background: var(--vf7ebe1); color: var(--v8a4a1c)">L3</span>lab-ece-3<span style="color: var(--v4b5b55)">· Blue Pill</span></span><span style="display: flex; gap: 6px"><span class="tag">DS3231</span><span class="tag">I²C LCD</span></span><span style="display: flex; gap: 8px; margin-top: 4px"><a class="sm" href="/simulator/?example=ds3231_lcd_clock" style="background: var(--ve3f1eb); color: var(--v0a4f3b)">Run</a><a class="sm" href="/simulator/new/?example=ds3231_lcd_clock" style="border: 1px solid var(--vc5d3cc); color: var(--v10201a)">Remix</a></span></div></article>
+<article class="card"><div class="th"><img src="/assets/img/ex-bme280-oled.svg" alt="BME280 readings on an OLED" style="max-height: 160px; max-width: 92%"></div><div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px"><b style="font-size: 17px">Mini weather station</b><span style="display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--v33453e)"><span class="av" style="background: var(--ve3f1eb); color: var(--v0a4f3b)">NM</span>nisha.m<span style="color: var(--v4b5b55)">· Blue Pill</span></span><span style="display: flex; gap: 6px"><span class="tag">BME280</span><span class="tag">OLED</span></span><span style="display: flex; gap: 8px; margin-top: 4px"><a class="sm" href="/simulator/?example=bme280_oled" style="background: var(--ve3f1eb); color: var(--v0a4f3b)">Run</a><a class="sm" href="/simulator/new/?example=bme280_oled" style="border: 1px solid var(--vc5d3cc); color: var(--v10201a)">Remix</a></span></div></article>
+<article class="card"><div class="th"><img src="/assets/img/ex-keypad-lcd.svg" alt="Keypad and LCD" style="max-height: 160px; max-width: 92%"></div><div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px"><b style="font-size: 17px">Door keypad with a PIN code</b><span style="display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--v33453e)"><span class="av" style="background: var(--ve8eefc); color: var(--v1e3a8a)">SR</span>sanjay_r<span style="color: var(--v4b5b55)">· Blue Pill</span></span><span style="display: flex; gap: 6px"><span class="tag">Keypad 4×4</span><span class="tag">LCD 16×2</span></span><span style="display: flex; gap: 8px; margin-top: 4px"><a class="sm" href="/simulator/?example=keypad_lcd" style="background: var(--ve3f1eb); color: var(--v0a4f3b)">Run</a><a class="sm" href="/simulator/new/?example=keypad_lcd" style="border: 1px solid var(--vc5d3cc); color: var(--v10201a)">Remix</a></span></div></article>
+<article class="card"><div class="th"><img src="/assets/img/ex-seg4-count.svg" alt="Four-digit seven-segment display" style="max-height: 160px; max-width: 92%"></div><div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px"><b style="font-size: 17px">Scoreboard with four digits</b><span style="display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--v33453e)"><span class="av" style="background: var(--vf7ebe1); color: var(--v8a4a1c)">VK</span>vivek.k<span style="color: var(--v4b5b55)">· Blue Pill</span></span><span style="display: flex; gap: 6px"><span class="tag">7-segment</span><span class="tag">SysTick</span></span><span style="display: flex; gap: 8px; margin-top: 4px"><a class="sm" href="/simulator/?example=seg4_count" style="background: var(--ve3f1eb); color: var(--v0a4f3b)">Run</a><a class="sm" href="/simulator/new/?example=seg4_count" style="border: 1px solid var(--vc5d3cc); color: var(--v10201a)">Remix</a></span></div></article>
+<article class="card"><div class="th"><img src="/assets/img/ex-knight-rider.svg" alt="LED bar graph on a Blue Pill" style="max-height: 160px; max-width: 92%"></div><div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px"><b style="font-size: 17px">Light chaser on a bar graph</b><span style="display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--v33453e)"><span class="av" style="background: var(--ve3f1eb); color: var(--v0a4f3b)">RT</span>ravi.t<span style="color: var(--v4b5b55)">· Blue Pill</span></span><span style="display: flex; gap: 6px"><span class="tag">LED bar</span><span class="tag">GPIO</span></span><span style="display: flex; gap: 8px; margin-top: 4px"><a class="sm" href="/simulator/?example=knight_rider" style="background: var(--ve3f1eb); color: var(--v0a4f3b)">Run</a><a class="sm" href="/simulator/new/?example=knight_rider" style="border: 1px solid var(--vc5d3cc); color: var(--v10201a)">Remix</a></span></div></article>
+</div>
+<div style="display: flex; justify-content: center"><button class="btn" style="border: 1px solid var(--vc5d3cc); background: var(--vffffff); cursor: pointer">Show more projects</button></div>
+</div>
+
+<footer style="background: var(--vffffff); border-top: 1px solid var(--vdce4e0)"><div style="max-width: 1312px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; gap: 24px; color: var(--v4b5b55); font-size: 14px"><span style="font-family: Archivo, sans-serif; font-weight: 800; color: var(--v10201a)">PinForge</span><a href="/courses/" style="color: var(--v4b5b55); text-decoration: none">Courses</a><a href="/simulator/new/" style="color: var(--v4b5b55); text-decoration: none">Simulator</a><a href="/community/" style="color: var(--v4b5b55); text-decoration: none">Community</a><a href="/reference/" style="color: var(--v4b5b55); text-decoration: none">Reference</a><span style="margin-left: auto">© 2026 PinForge</span></div></footer>
+</div>
+
+</div>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

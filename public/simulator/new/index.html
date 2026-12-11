@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New project · PinForge</title>
+<script>(function(){var t;try{t=localStorage.getItem('pf-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-pf-theme',t)})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.pf-body,.pf-body{margin:0}.pf-body{background:var(--vf6f8f7)}
+a{color:var(--v0e6b4f)}a:hover{color:var(--v0a4f3b)}
+button,input,select{font:inherit;color:inherit}
+.btn{height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 20px;border-radius:9px;font-weight:600;text-decoration:none;font-size:15px;box-sizing:border-box}
+.bc{border:1px solid var(--vdce4e0);border-radius:14px;background:var(--vffffff);display:flex;flex-direction:column;overflow:hidden;cursor:pointer;color:var(--v10201a);text-align:left;padding:0}
+.im{height:132px;display:flex;align-items:center;justify-content:center;background-color:var(--vf1f5f3);background-image:radial-gradient(var(--vcfdad4) 1px,transparent 1.2px);background-size:14px 14px;border-bottom:1px solid var(--vdce4e0)}
+.sp{display:flex;gap:10px;font-size:13px;line-height:19px}.sp span:first-child{flex:0 0 78px;color:var(--v4b5b55)}
+
+html,body{background:var(--vffffff)}</style>
+</head>
+<body>
+<div class="pf-body">
+<div class="pf-page" style="min-height: 100vh; position: relative; overflow: hidden; padding: 56px 12px 40px; box-sizing: border-box; background: var(--vffffff); color: var(--v10201a); font-family: Inter, system-ui, sans-serif; font-size: 15px">
+
+<div aria-hidden="true" style="position: absolute; inset: 0">
+<div style="height: 68px; display: flex; align-items: center; gap: 28px; padding: 0 32px; border-bottom: 1px solid var(--vdce4e0)"><span style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 21px">PinForge</span><span style="color: var(--v33453e)">Courses</span><span style="color: var(--v33453e)">Simulator</span><span style="color: var(--v33453e)">Community</span><span style="color: var(--v33453e)">Reference</span></div>
+<div style="max-width: 1248px; margin: 0 auto; padding: 72px 0; display: flex; gap: 56px">
+<div style="flex: 0 0 560px; font-family: Archivo, sans-serif; font-weight: 800; font-size: 54px; line-height: 1.06">Learn microcontrollers on real firmware, right in your browser.</div>
+<div style="flex: 1; height: 410px; border: 1px solid var(--vc9d6cf); border-radius: 14px; background: var(--vf4f7f5)"></div>
+</div>
+</div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(var(--ovrgb),var(--ova))"></div>
+
+<section role="dialog" aria-modal="true" aria-labelledby="dt" class="pf-dlg" style="position: relative; margin: 0 auto; max-width: 960px; box-sizing: border-box; padding: 26px 30px 24px; border-radius: 16px; background: var(--vffffff); box-shadow: 0 30px 80px -20px rgba(0,0,0,.45); display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: flex-start; gap: 16px">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 6px">
+<span style="color: var(--va45a24); font-weight: 600; font-size: 13.5px">New project · step 1 of 2</span>
+<h2 id="dt" style="margin: 0; font-family: Archivo, sans-serif; font-size: 28px; letter-spacing: -.4px">Choose a controller</h2>
+<span style="color: var(--v4b5b55); font-size: 14.5px">Your code is compiled for this chip, and the project opens with its board on the canvas.</span>
+</div>
+<a href="/" aria-label="Close" style="width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; border-radius: 9px; color: var(--v4b5b55)"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"></path></svg></a>
+</div>
+
+<div class="pf-boards" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px" role="radiogroup" aria-label="Controller">
+<button type="button" class="bc" role="radio" data-board="bluepill" aria-checked="true" style="border: 2px solid var(--v0e6b4f); box-shadow: 0 0 0 4px var(--ve3f1eb); position: relative">
+<span data-selmark style="position: absolute; right: 12px; top: 12px; width: 26px; height: 26px; border-radius: 50%; background: var(--v0e6b4f); display: inline-flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke-width="2.4" aria-hidden="true" style="stroke: var(--vffffff)"><path d="M3 8.5l3.2 3L13 4.5"></path></svg></span>
+<span class="im"><img src="/assets/img/board-bluepill.png" alt="STM32 Blue Pill board" style="height: 250px; transform: rotate(-90deg)"></span>
+<span style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px">
+<span style="display: flex; align-items: baseline; justify-content: space-between"><b style="font-size: 17px">STM32 Blue Pill</b><span style="font-size: 12.5px; color: var(--v0a4f3b); font-weight: 600">35 labs</span></span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--v33453e)">STM32F103C8</span>
+<span class="sp"><span>Core</span><span>Arm Cortex-M3</span></span>
+<span class="sp"><span>Clock</span><span>8 MHz, PLL up to 72 MHz</span></span>
+<span class="sp"><span>Memory</span><span>64 KB flash · 20 KB RAM</span></span>
+<span class="sp"><span>Peripherals</span><span>GPIO, EXTI, TIM2–4, USART1–3, I²C1–2, ADC1</span></span>
+</span>
+</button>
+<button type="button" class="bc" role="radio" data-board="lpc1768" aria-checked="false" style="position: relative">
+<span class="im"><img src="/assets/img/board-lpc1768.png" alt="LPC1768 development board" style="width: 192px"></span>
+<span style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px">
+<span style="display: flex; align-items: baseline; justify-content: space-between"><b style="font-size: 17px">NXP LPC1768</b><span style="font-size: 12.5px; color: var(--v0a4f3b); font-weight: 600">26 labs</span></span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--v33453e)">LPC1768FBD100</span>
+<span class="sp"><span>Core</span><span>Arm Cortex-M3</span></span>
+<span class="sp"><span>Clock</span><span>4 MHz, PLL0 up to 100 MHz</span></span>
+<span class="sp"><span>Memory</span><span>512 KB flash · 64 KB RAM</span></span>
+<span class="sp"><span>Peripherals</span><span>GPIO, timers, PWM1, UART, I²C0–2, SSP0–1, ADC, DAC, DMA</span></span>
+</span>
+</button>
+<button type="button" class="bc" role="radio" aria-checked="false" aria-disabled="true" disabled style="cursor: not-allowed; border-style: dashed; background: var(--vfbfcfb)">
+<span class="im" style="background-image: none; background-color: var(--vf4f6f5)"><svg width="56" height="56" viewBox="0 0 16 16" fill="none" stroke-width=".9" aria-hidden="true" style="stroke: var(--v8a9a93)"><rect x="4" y="4" width="8" height="8" rx="1"></rect><path d="M6 2v2M10 2v2M6 12v2M10 12v2M2 6h2M2 10h2M12 6h2M12 10h2"></path></svg></span>
+<span style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; color: var(--v4b5b55)">
+<span style="display: flex; align-items: baseline; justify-content: space-between"><b style="font-size: 17px; color: var(--v33453e)">STM32 Black Pill</b><span style="height: 22px; display: inline-flex; align-items: center; padding: 0 8px; border-radius: 6px; background: var(--vf7ebe1); color: var(--v8a4a1c); font-size: 12px; font-weight: 600">Coming soon</span></span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px">STM32F411CE</span>
+<span class="sp"><span>Core</span><span>Arm Cortex-M4F with FPU</span></span>
+<span class="sp"><span>Clock</span><span>16 MHz, PLL up to 100 MHz</span></span>
+<span class="sp"><span>Memory</span><span>512 KB flash · 128 KB RAM</span></span>
+<span class="sp"><span>Status</span><span>Needs the Cortex-M4F instructions first</span></span>
+</span>
+</button>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; padding: 18px; border-radius: 12px; background: var(--vf6f8f7)">
+<fieldset style="flex: 1 1 420px; margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 10px">
+<legend style="font-weight: 600; font-size: 14px; margin-bottom: 10px; padding: 0">Start from</legend>
+<label style="display: flex; align-items: center; gap: 10px; font-size: 14.5px"><input type="radio" name="sf" value="blank" style="accent-color: var(--v0e6b4f); width: 18px; height: 18px; margin: 0">A blank project (main.c with the board's register header)</label>
+<div style="display: flex; align-items: center; gap: 10px; font-size: 14.5px"><input id="sfe" type="radio" name="sf" value="example" checked style="accent-color: var(--v0e6b4f); width: 18px; height: 18px; margin: 0"><label for="sfe">An example:</label><select aria-label="Example" data-examples style="flex: 1; min-width: 0; height: 38px; padding: 0 10px; border: 1px solid var(--vc5d3cc); border-radius: 8px; background: var(--vffffff); font-size: 14px"><option>Interrupts: EXTI button + TIM2 timer + UART</option></select></div>
+</fieldset>
+<div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 8px">
+<label for="pn" style="font-weight: 600; font-size: 14px">Project name</label>
+<input id="pn" type="text" value="my-first-project" style="height: 40px; padding: 0 12px; border: 1px solid var(--vc5d3cc); border-radius: 8px; background: var(--vffffff); font-family: 'JetBrains Mono', monospace; font-size: 14px">
+</div>
+</div>
+
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="flex: 1; color: var(--v4b5b55); font-size: 13.5px">You can switch the board later from the project menu.</span>
+<a class="btn" href="/" style="border: 1px solid var(--vc5d3cc); color: var(--v10201a); background: var(--vffffff)">Cancel</a>
+<a class="btn" href="/simulator/" data-create style="background: var(--v0e6b4f); color: var(--vffffff)">Create project<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke-width="2" aria-hidden="true" style="stroke: var(--vffffff)"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></a>
+</div>
+</section>
+</div>
+
+</div>
+<script type="application/json" id="pf-data">{"examples":[{"id":"hdr","title":"Start here: blink + button + UART (stm32f1.h)","board":"bluepill"},{"id":"irq","title":"Interrupts: EXTI button + TIM2 timer + UART","board":"bluepill"},{"id":"blank","title":"Blank project (edit me)","board":"bluepill"},{"id":"lcd_clock","title":"LCD 16x2: hello + uptime (HD44780)","board":"bluepill"},{"id":"keypad_lcd","title":"Keypad 4x4 + LCD: type on the display","board":"bluepill"},{"id":"seg7_count","title":"7-segment digit: counter with decimal point","board":"bluepill"},{"id":"seg4_count","title":"4-digit 7-segment: multiplexed counter","board":"bluepill"},{"id":"buzzer_melody","title":"Buzzer: C-major scale (PWM tones)","board":"bluepill"},{"id":"rgb_fade","title":"RGB LED: colour wheel (PWM mixing)","board":"bluepill"},{"id":"servo_sweep","title":"Servo: sweep 0 to 180 degrees","board":"bluepill"},{"id":"oled_hello","title":"OLED 128x64 (SSD1306, I2C2): hello + uptime","board":"bluepill"},{"id":"oled_anim","title":"OLED 128x64: animation at 400 kHz (fast mode)","board":"bluepill"},{"id":"i2c_scan","title":"I2C scanner for I2C1 + I2C2 (Serial Monitor)","board":"bluepill"},{"id":"mpu6050_read","title":"MPU-6050 accel/gyro/temperature (Serial Monitor)","board":"bluepill"},{"id":"bme280_oled","title":"BME280 weather station on an OLED (2 devices, 1 bus)","board":"bluepill"},{"id":"ds3231_lcd_clock","title":"DS3231 clock shown on an I2C LCD (needs 5 V)","board":"bluepill"},{"id":"eeprom_counter","title":"AT24C32 EEPROM boot counter (survives Stop/Run, needs pull-ups)","board":"bluepill"},{"id":"knight_rider","title":"LED bar graph: Knight Rider","board":"bluepill"},{"id":"switch_led","title":"Slide switch controls an LED","board":"bluepill"},{"id":"demo","title":"Register-level: blink + button + UART","board":"bluepill"},{"id":"blink","title":"Blink PC13 (register level)","board":"bluepill"},{"id":"button","title":"Button to LED (polling)","board":"bluepill"},{"id":"exti","title":"Button interrupt (EXTI0)","board":"bluepill"},{"id":"hcsr04_distance","title":"HC-SR04 ultrasonic distance (TIM2 stopwatch, Serial Monitor)","board":"bluepill"},{"id":"dht11_read","title":"DHT11 temperature + humidity (one-wire protocol, Serial Monitor)","board":"bluepill"},{"id":"pir_motion","title":"PIR motion sensor (HC-SR501) lights the on-board LED","board":"bluepill"},{"id":"analog_sensors","title":"LDR light + NTC temperature modules on the ADC (Serial Monitor)","board":"bluepill"},{"id":"systick","title":"SysTick millisecond timer","board":"bluepill"},{"id":"uart","title":"UART hello (USART1)","board":"bluepill"},{"id":"adc","title":"ADC + potentiometer (PA1)","board":"bluepill"},{"id":"scope_demo","title":"Oscilloscope (DSO): PWM, UART and GPIO signals on four channels","board":"bluepill"},{"id":"cro_demo","title":"CRO (analog oscilloscope): two PWM signals, phosphor screen and X-Y","board":"bluepill"},{"id":"dht11_scope","title":"DHT11 protocol on the oscilloscope (PB0 data line)","board":"bluepill"},{"id":"hcsr04_scope","title":"HC-SR04 TRIG and ECHO on the oscilloscope (PB0 / PB1)","board":"bluepill"},{"id":"eeprom_scope","title":"I2C bus of the EEPROM on the oscilloscope (SCL / SDA)","board":"bluepill"},{"id":"lpc_start","title":"LPC1768 start here: blink + button + UART0 (lpc17xx.h)","board":"lpc1768"},{"id":"lpc_irq","title":"LPC1768 interrupts: Timer0 + GPIO interrupt + UART0","board":"lpc1768"},{"id":"lpc_pll100","title":"LPC1768 PLL0: run at 100 MHz, SysTick blink, UART0 115200","board":"lpc1768"},{"id":"lpc_knight","title":"LPC1768 LED bar: Knight Rider on P2.0-P2.9","board":"lpc1768"},{"id":"lpc_adc","title":"LPC1768 ADC: potentiometer on P1.31 (AD0.5) + UART0","board":"lpc1768"},{"id":"lpc_i2c_eeprom","title":"LPC1768 I2C2: AT24C32 EEPROM boot counter (status-code driver)","board":"lpc1768"},{"id":"lpc_hcsr04","title":"LPC1768 HC-SR04 ultrasonic distance (Timer0 stopwatch, 5 V supply part)","board":"lpc1768"},{"id":"lpc_dht11","title":"LPC1768 DHT11 temperature + humidity (open-drain line on P2.0)","board":"lpc1768"},{"id":"lpc_ldr_ntc","title":"LPC1768 LDR + NTC modules on the ADC (AD0.5 / AD0.4)","board":"lpc1768"},{"id":"lpc_scope","title":"LPC1768 oscilloscope: timer interrupts and UART0 on three channels","board":"lpc1768"},{"id":"lpc_servo","title":"LPC1768 servo on PWM1.1: 50 Hz, pulse sweeps 1.0 to 2.0 ms","board":"lpc1768"},{"id":"lpc_buzzer","title":"LPC1768 buzzer on a timer match output: a scale on MAT2.0 (P0.6)","board":"lpc1768"},{"id":"lpc_spi_595","title":"LPC1768 SPI (SSP0): 74HC595 shift register with 8 LEDs","board":"lpc1768"},{"id":"lpc_spi_flash","title":"LPC1768 SPI (SSP0): W25Q32 flash, erase / program / read back","board":"lpc1768"},{"id":"lpc_spi_max7219","title":"LPC1768 SPI (SSP0): MAX7219 8-digit 7-segment counter","board":"lpc1768"},{"id":"lpc_spi_mcp3008","title":"LPC1768 SPI (SSP0): MCP3008 ADC with a pot (CH0) and an LDR (CH1)","board":"lpc1768"},{"id":"lpc_spi_sd","title":"LPC1768 SPI (SSP0): SD / SDHC card, init, write and read back a block","board":"lpc1768"},{"id":"lpc_spi_tft","title":"LPC1768 SPI (SSP0): ST7735 1.8\" TFT, colour bars, text and an animation","board":"lpc1768"},{"id":"lpc_spi_matrix","title":"LPC1768 SPI (SSP0): 4 chained MAX7219 8x8 matrices, scrolling text","board":"lpc1768"},{"id":"lpc_dma_memcpy","title":"LPC1768 GPDMA: memory to memory copy, fill and a bus error, timed against the CPU","board":"lpc1768"},{"id":"lpc_dma_lli","title":"LPC1768 GPDMA: scatter / gather with a linked list (one channel builds a frame from three pieces)","board":"lpc1768"},{"id":"lpc_dma_uart","title":"LPC1768 GPDMA: UART0 transmit and receive by DMA (type 8 characters in the serial monitor)","board":"lpc1768"},{"id":"lpc_dma_adc","title":"LPC1768 GPDMA: 64 ADC conversions into memory without the CPU","board":"lpc1768"},{"id":"lpc_dma_gpio","title":"LPC1768 GPDMA: Timer0-paced DMA sweeps a LED bar with no CPU involvement","board":"lpc1768"},{"id":"lpc_dma_dac","title":"LPC1768 GPDMA + DAC: a 1 kHz sine wave from a table, read back by the ADC and shown on the oscilloscope","board":"lpc1768"},{"id":"lpc_dma_tft","title":"LPC1768 GPDMA + SSP0: full-screen TFT fills streamed by DMA (20 linked list items)","board":"lpc1768"}]}</script>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+
+.pf-body,.pf-body{margin:0}.pf-body{background:var(--vf6f8f7)}
+a{color:var(--v0e6b4f)}a:hover{color:var(--v0a4f3b)}
+button,input{font:inherit;color:inherit}
+.nl{display:flex;align-items:center;padding:0 14px;color:var(--v33453e);text-decoration:none;font-weight:500;font-size:15px}
+.btn{height:42px;display:inline-flex;align-items:center;gap:8px;padding:0 18px;border-radius:9px;font-weight:600;text-decoration:none;font-size:14.5px;box-sizing:border-box}
+.card{background:var(--vffffff);border:1px solid var(--vdce4e0);border-radius:14px;overflow:hidden;color:var(--v10201a);display:flex;flex-direction:column}
+.th{height:176px;background-color:var(--veef3f0);background-image:radial-gradient(var(--vcbd8d1) 1px,transparent 1.2px);background-size:16px 16px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--vdce4e0)}
+.tag{height:24px;display:inline-flex;align-items:center;padding:0 9px;border-radius:6px;background:var(--veef3f0);color:var(--v33453e);font-size:12.5px}
+.av{width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:600}
+.sm{height:34px;display:inline-flex;align-items:center;gap:6px;padding:0 12px;border-radius:8px;font-weight:600;font-size:13.5px;text-decoration:none;box-sizing:border-box}
+.tab{display:flex;align-items:center;height:44px;padding:0 4px;margin-right:20px;color:var(--v4b5b55);text-decoration:none;font-weight:500}

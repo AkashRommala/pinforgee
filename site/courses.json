@@ -1,0 +1,807 @@
+{
+ "tabs": [
+  {
+   "cat": "all",
+   "label": "All"
+  },
+  {
+   "cat": "stm32",
+   "label": "STM32"
+  },
+  {
+   "cat": "lpc",
+   "label": "LPC1768"
+  },
+  {
+   "cat": "c",
+   "label": "Embedded C"
+  },
+  {
+   "cat": "elec",
+   "label": "Electronics"
+  },
+  {
+   "cat": "proto",
+   "label": "Protocols"
+  },
+  {
+   "cat": "proj",
+   "label": "Projects"
+  }
+ ],
+ "courses": [
+  {
+   "slug": "lpc1768",
+   "title": "LPC1768 from the registers up",
+   "cat": "lpc",
+   "price": "Free to start",
+   "level": "All levels",
+   "board": "NXP LPC1768",
+   "cover": "course-lpc1768.png",
+   "card": "Clock and PLL0, GPIO, interrupts, timers, PWM, UART, ADC, I²C, SPI and DMA. One module per peripheral.",
+   "lessons": 72,
+   "labs": 19,
+   "intro": "Program the NXP LPC1768 one peripheral at a time, straight from its registers. Every module ends with labs you run on the simulated board, so no hardware is needed.",
+   "hours": "About 16 hours",
+   "freeNote": "Modules 1 and 2 free",
+   "priceTag": "Free to start",
+   "curriculum": {
+    "title": "Build your skills, module by module.",
+    "intro": "Open a module to see its lessons. Your progress is saved as you move through the course."
+   },
+   "parts": [
+    {
+     "title": "Part 1 · Foundations",
+     "modules": [
+      {
+       "n": 1,
+       "slug": "getting-started",
+       "title": "Getting started: board, clock and PLL0",
+       "free": true,
+       "desc": "Reset state, the 4 MHz IRC, PLL0 up to 100 MHz and your first build.",
+       "lessons": [
+        {
+         "n": "1.1",
+         "title": "What the LPC1768 is",
+         "type": "video",
+         "minutes": 10
+        },
+        {
+         "n": "1.2",
+         "title": "Memory map and the boot sequence",
+         "type": "video",
+         "minutes": 12
+        },
+        {
+         "n": "1.3",
+         "title": "SCS, CLKSRCSEL and the 4 MHz IRC",
+         "type": "video",
+         "minutes": 11
+        },
+        {
+         "n": "1.4",
+         "title": "PLL0 to 100 MHz: PLL0CFG and PLL0FEED",
+         "type": "video",
+         "minutes": 14
+        },
+        {
+         "n": "1.5",
+         "title": "Your first build, as a flowchart",
+         "type": "video",
+         "minutes": 8
+        },
+        {
+         "n": "1.6",
+         "title": "Lab: run at 100 MHz and blink",
+         "type": "lab",
+         "minutes": 15,
+         "problem": "lpc1768-1-6"
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "slug": "gpio",
+       "title": "GPIO",
+       "free": true,
+       "desc": "Pin functions with PINSEL and PINMODE, direction, set and clear, and reading a button.",
+       "lessons": [
+        {
+         "n": "2.1",
+         "title": "What a GPIO pin is",
+         "type": "video",
+         "minutes": 12
+        },
+        {
+         "n": "2.2",
+         "title": "Pin functions: PINSEL and PINMODE",
+         "type": "video",
+         "minutes": 11
+        },
+        {
+         "n": "2.3",
+         "title": "FIODIR and FIOPIN",
+         "type": "video",
+         "minutes": 14
+        },
+        {
+         "n": "2.4",
+         "title": "FIOSET, FIOCLR and FIOMASK",
+         "type": "video",
+         "minutes": 11,
+         "intro": "Learn why FIOSET and FIOCLR are the safe way to switch a single pin, and how FIOMASK keeps the pins you don’t want to touch out of the way.",
+         "videoFrame": "<div class=\"vf\" style=\"position: absolute; inset: 0; padding: 30px 40px 72px; display: flex; flex-direction: column; justify-content: center; gap: 16px\">\n<span class=\"mono\" style=\"font-size: 14px; color: var(--v9fd8b9)\">FIO1SET · 0x2009C038</span>\n<span class=\"vt\" style=\"font-family: Archivo, sans-serif; font-size: 28px; font-weight: 700; line-height: 1.2\">Write 1 to set a pin. Write 0 to leave it alone.</span>\n<div class=\"bits\" style=\"display: grid; grid-template-columns: repeat(32, minmax(0, 1fr)); gap: 3px\"><span class=\"mono\" style=\"height: 34px; border-radius: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 12px; background: rgba(255,255,255,.08); color: var(--vc8d8d0)\">0</span><span class=\"mono\" style=\"height: 34px; border-radius: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 12px; background: rgba(255,255,255,.08); color: var(--vc8d8d0)\">0</span><span class=\"mono\" style=\"height: 34px; border-radius: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 12px; background: rgba(255,255,255,.08); color: var(--vc8d8d0)\">0</span><span class=\"mono\" style=\"height: 34px; border-radius: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 12px; background: rgba(255,255,255,.08); color: var(--vc8d8d0)\">0</span><span class=\"mono\" style=\"height: 34px; border-radius: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 12px; background: rgba(255,255,255,.08); color: var(--vc8d8d0)\">0</span><span class=\"mono\" style=\"height: 34px; border-radius: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 12px; background: rgba(255,255,255,.08); color: var(--vc8d8d0)\">0</span><span class=\"mono\" style=\"height: 34px; border-radius: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 12px; background: rgba(255,255,255,.08); color: var(--vc8d8d0)\">0</span><span class=\"mono\" style=\"height: 34px; border-radius: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 12px; background: rgba(255,255,255,.08); color: var(--vc8d8d0)\">0</span><span class=\"mono\" style=\"height: 34px; border-radius: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 12px; background: rgba(255,255,255,.08); color: var(--vc8d8d0)\">0</span><span class=\"mono\" style=\"height: 34px; border-radius: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 12px; background: rgba(255,255,255,.08); color: var(--vc8d8d0)\">0</span><span class=\"mono\" style=\"height: 34px; border-radius: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 12px; background: rgba(255,255,255,.08); color: var(--vc8d8d0)\">0</span><span class=\"mono\" style=\"height: 34px; border-radius: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 12px; background: rgba(255,255,255,.08); color: var(--vc8d8d0)\">0</span><span class=\"mono\" style=\"height: 34px; border-radius: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 12px; background: rgba(255,255,255,.08); color: var(--vc8d8d0)\">0</span><span class=\"mono\" style=\"height: 34px; border-radius: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 12px; background: var(--v4fd39a); color: var(--invbg); font-weight: 700\">1</span><span class=\"mono\" style=\"height: 34px; border-radius: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 12px; background: rgba(255,255,255,.08); color: var(--vc8d8d0)\">0</span><span class=\"mono\" style=\"height: 34px; border-radius: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 12px; background: rgba(255,255,255,.08); color: var(--vc8d8d0)\">0</span><span class=\"mono\" style=\"height: 34px; border-radius: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 12px; background: rgba(255,255,255,.08); color: var(--vc8d8d0)\">0</span><span class=\"mono\" style=\"height: 34px; border-radius: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 12px; background: rgba(255,255,255,.08); color: var(--vc8d8d0)\">0</span><span class=\"mono\" style=\"height: 34px; border-radius: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 12px; background: rgba(255,255,255,.08); color: var(--vc8d8d0)\">0</span><span class=\"mono\" style=\"height: 34px; border-radius: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 12px; background: rgba(255,255,255,.08); color: var(--vc8d8d0)\">0</span><span class=\"mono\" style=\"height: 34px; border-radius: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 12px; background: rgba(255,255,255,.08); color: var(--vc8d8d0)\">0</span><span class=\"mono\" style=\"height: 34px; border-radius: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 12px; background: rgba(255,255,255,.08); color: var(--vc8d8d0)\">0</span><span class=\"mono\" style=\"height: 34px; border-radius: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 12px; background: rgba(255,255,255,.08); color: var(--vc8d8d0)\">0</span><span class=\"mono\" style=\"height: 34px; border-radius: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 12px; background: rgba(255,255,255,.08); color: var(--vc8d8d0)\">0</span><span class=\"mono\" style=\"height: 34px; border-radius: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 12px; background: rgba(255,255,255,.08); color: var(--vc8d8d0)\">0</span><span class=\"mono\" style=\"height: 34px; border-radius: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 12px; background: rgba(255,255,255,.08); color: var(--vc8d8d0)\">0</span><span class=\"mono\" style=\"height: 34px; border-radius: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 12px; background: rgba(255,255,255,.08); color: var(--vc8d8d0)\">0</span><span class=\"mono\" style=\"height: 34px; border-radius: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 12px; background: rgba(255,255,255,.08); color: var(--vc8d8d0)\">0</span><span class=\"mono\" style=\"height: 34px; border-radius: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 12px; background: rgba(255,255,255,.08); color: var(--vc8d8d0)\">0</span><span class=\"mono\" style=\"height: 34px; border-radius: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 12px; background: rgba(255,255,255,.08); color: var(--vc8d8d0)\">0</span><span class=\"mono\" style=\"height: 34px; border-radius: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 12px; background: rgba(255,255,255,.08); color: var(--vc8d8d0)\">0</span><span class=\"mono\" style=\"height: 34px; border-radius: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 12px; background: rgba(255,255,255,.08); color: var(--vc8d8d0)\">0</span></div>\n<div class=\"bits vhide\" style=\"display: grid; grid-template-columns: repeat(32, minmax(0, 1fr)); gap: 3px; margin-top: -10px\"><span class=\"mono\" style=\"font-size: 11px; text-align: center; color: var(--vc8d8d0)\">31</span><span class=\"mono\" style=\"font-size: 11px; text-align: center; color: var(--vc8d8d0)\"></span><span class=\"mono\" style=\"font-size: 11px; text-align: center; color: var(--vc8d8d0)\"></span><span class=\"mono\" style=\"font-size: 11px; text-align: center; color: var(--vc8d8d0)\"></span><span class=\"mono\" style=\"font-size: 11px; text-align: center; color: var(--vc8d8d0)\"></span><span class=\"mono\" style=\"font-size: 11px; text-align: center; color: var(--vc8d8d0)\"></span><span class=\"mono\" style=\"font-size: 11px; text-align: center; color: var(--vc8d8d0)\"></span><span class=\"mono\" style=\"font-size: 11px; text-align: center; color: var(--vc8d8d0)\"></span><span class=\"mono\" style=\"font-size: 11px; text-align: center; color: var(--vc8d8d0)\"></span><span class=\"mono\" style=\"font-size: 11px; text-align: center; color: var(--vc8d8d0)\"></span><span class=\"mono\" style=\"font-size: 11px; text-align: center; color: var(--vc8d8d0)\"></span><span class=\"mono\" style=\"font-size: 11px; text-align: center; color: var(--vc8d8d0)\"></span><span class=\"mono\" style=\"font-size: 11px; text-align: center; color: var(--vc8d8d0)\"></span><span class=\"mono\" style=\"font-size: 11px; text-align: center; color: var(--v4fd39a)\">18</span><span class=\"mono\" style=\"font-size: 11px; text-align: center; color: var(--vc8d8d0)\"></span><span class=\"mono\" style=\"font-size: 11px; text-align: center; color: var(--vc8d8d0)\"></span><span class=\"mono\" style=\"font-size: 11px; text-align: center; color: var(--vc8d8d0)\"></span><span class=\"mono\" style=\"font-size: 11px; text-align: center; color: var(--vc8d8d0)\"></span><span class=\"mono\" style=\"font-size: 11px; text-align: center; color: var(--vc8d8d0)\"></span><span class=\"mono\" style=\"font-size: 11px; text-align: center; color: var(--vc8d8d0)\"></span><span class=\"mono\" style=\"font-size: 11px; text-align: center; color: var(--vc8d8d0)\"></span><span class=\"mono\" style=\"font-size: 11px; text-align: center; color: var(--vc8d8d0)\"></span><span class=\"mono\" style=\"font-size: 11px; text-align: center; color: var(--vc8d8d0)\"></span><span class=\"mono\" style=\"font-size: 11px; text-align: center; color: var(--vc8d8d0)\"></span><span class=\"mono\" style=\"font-size: 11px; text-align: center; color: var(--vc8d8d0)\"></span><span class=\"mono\" style=\"font-size: 11px; text-align: center; color: var(--vc8d8d0)\"></span><span class=\"mono\" style=\"font-size: 11px; text-align: center; color: var(--vc8d8d0)\"></span><span class=\"mono\" style=\"font-size: 11px; text-align: center; color: var(--vc8d8d0)\"></span><span class=\"mono\" style=\"font-size: 11px; text-align: center; color: var(--vc8d8d0)\"></span><span class=\"mono\" style=\"font-size: 11px; text-align: center; color: var(--vc8d8d0)\"></span><span class=\"mono\" style=\"font-size: 11px; text-align: center; color: var(--vc8d8d0)\"></span><span class=\"mono\" style=\"font-size: 11px; text-align: center; color: var(--vc8d8d0)\">0</span></div>\n<span class=\"vhide\" style=\"display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--vc8d8d0)\"><span style=\"width: 14px; height: 14px; border-radius: 50%; background: var(--v4fd39a)\"></span>P1.18 goes high, LED1 turns on</span>\n</div>",
+         "followAlong": {
+          "text": "Open the LPC1768 project in the simulator and try each write as the video shows it. Pause after every step and watch the LED on P1.18.",
+          "example": "lpc_start"
+         },
+         "notesHtml": "<p style=\"margin: 0; font-size: 16px; line-height: 1.7; color: var(--v33453e)\">FIOPIN can set pins too, but a write to it changes every pin on the port. FIOSET and FIOCLR only change the bits you write as 1, so you can switch one pin without touching the others.</p>\n<div style=\"overflow-x: auto; border: 1px solid var(--vb9dccb); border-radius: 12px; background: var(--vffffff)\">\n<table style=\"width: 100%; min-width: 560px; border-collapse: collapse; font-size: 14px\">\n<thead><tr><th style=\"padding: 10px 14px; white-space: nowrap; text-align: left; font-size: 13px; font-weight: 600; color: var(--v4b5b55); background: var(--vf4f7f5)\">Register</th><th style=\"padding: 10px 14px; white-space: nowrap; text-align: left; font-size: 13px; font-weight: 600; color: var(--v4b5b55); background: var(--vf4f7f5)\">Address (port 1)</th><th style=\"padding: 10px 14px; white-space: nowrap; text-align: left; font-size: 13px; font-weight: 600; color: var(--v4b5b55); background: var(--vf4f7f5)\">Write 1</th><th style=\"padding: 10px 14px; white-space: nowrap; text-align: left; font-size: 13px; font-weight: 600; color: var(--v4b5b55); background: var(--vf4f7f5)\">Write 0</th></tr></thead>\n<tbody>\n<tr><td class=\"mono\" style=\"padding: 11px 14px; border-top: 1px solid var(--veef3f0); vertical-align: top; white-space: nowrap\">FIO1SET</td><td class=\"mono\" style=\"padding: 11px 14px; border-top: 1px solid var(--veef3f0); vertical-align: top; white-space: nowrap\">0x2009C038</td><td style=\"padding: 11px 14px; border-top: 1px solid var(--veef3f0); vertical-align: top\">Pin goes high</td><td style=\"padding: 11px 14px; border-top: 1px solid var(--veef3f0); vertical-align: top\">No change</td></tr>\n<tr><td class=\"mono\" style=\"padding: 11px 14px; border-top: 1px solid var(--veef3f0); vertical-align: top; white-space: nowrap\">FIO1CLR</td><td class=\"mono\" style=\"padding: 11px 14px; border-top: 1px solid var(--veef3f0); vertical-align: top; white-space: nowrap\">0x2009C03C</td><td style=\"padding: 11px 14px; border-top: 1px solid var(--veef3f0); vertical-align: top\">Pin goes low</td><td style=\"padding: 11px 14px; border-top: 1px solid var(--veef3f0); vertical-align: top\">No change</td></tr>\n<tr><td class=\"mono\" style=\"padding: 11px 14px; border-top: 1px solid var(--veef3f0); vertical-align: top; white-space: nowrap\">FIO1MASK</td><td class=\"mono\" style=\"padding: 11px 14px; border-top: 1px solid var(--veef3f0); vertical-align: top; white-space: nowrap\">0x2009C030</td><td style=\"padding: 11px 14px; border-top: 1px solid var(--veef3f0); vertical-align: top\">Pin ignores writes to FIOSET, FIOCLR and FIOPIN</td><td style=\"padding: 11px 14px; border-top: 1px solid var(--veef3f0); vertical-align: top\">Pin can be changed (reset value)</td></tr>\n</tbody>\n</table>\n</div>\n<pre class=\"mono\" style=\"margin: 0; padding: 16px 18px; border-radius: 12px; background: var(--invbg); color: #e6edf3; font-size: 13.5px; line-height: 1.75; overflow-x: auto\"><span style=\"color: #4fd39a\">LPC_GPIO1</span>-&gt;FIODIR |= (<span style=\"color: #f2a65a\">1u</span> &lt;&lt; <span style=\"color: #f2a65a\">18</span>);  <span style=\"color: #7d918a\">/* P1.18 as output */</span>\n<span style=\"color: #4fd39a\">LPC_GPIO1</span>-&gt;FIOSET  = (<span style=\"color: #f2a65a\">1u</span> &lt;&lt; <span style=\"color: #f2a65a\">18</span>);  <span style=\"color: #7d918a\">/* LED on  */</span>\n<span style=\"color: #4fd39a\">LPC_GPIO1</span>-&gt;FIOCLR  = (<span style=\"color: #f2a65a\">1u</span> &lt;&lt; <span style=\"color: #f2a65a\">18</span>);  <span style=\"color: #7d918a\">/* LED off */</span></pre>\n<div class=\"card\" style=\"padding: 16px 18px; display: flex; gap: 12px; font-size: 14.5px; line-height: 1.6; color: var(--v33453e); box-shadow: none\"><span class=\"dtri\" aria-hidden=\"true\" style=\"width: 48px; height: 40px\"></span><b style=\"flex: 0 0 auto; color: var(--v0a4f3b); position: relative\">Tip</b><span style=\"position: relative\">Use a plain <span class=\"mono\">=</span> with FIOSET and FIOCLR, not <span class=\"mono\">|=</span>. Zeros are ignored, so a plain write is safe and takes one store instead of a read and a write.</span></div>"
+        },
+        {
+         "n": "2.5",
+         "title": "Blink an LED: from flowchart to C",
+         "type": "video",
+         "minutes": 9
+        },
+        {
+         "n": "2.6",
+         "title": "Read a button with debounce",
+         "type": "video",
+         "minutes": 10
+        },
+        {
+         "n": "2.7",
+         "title": "Lab: blink the LED on P1.18",
+         "type": "lab",
+         "minutes": 15,
+         "problem": "lpc1768-2-7"
+        },
+        {
+         "n": "2.8",
+         "title": "Module test: button-driven LED chaser",
+         "type": "lab",
+         "minutes": 25,
+         "problem": "lpc1768-2-8"
+        }
+       ],
+       "intro": "Set LPC1768 pins as inputs and outputs, pick each pin’s function with PINSEL and PINMODE, then switch an LED and read a button with the fast GPIO registers.",
+       "lessonsTitle": "Learn GPIO, step by step.",
+       "lessonsIntro": "Open a step to see its videos and labs. Finish the steps in order for the best results.",
+       "steps": [
+        {
+         "label": "Step 1 · Theory",
+         "title": "How GPIO works",
+         "desc": "What a pin can do, and how the LPC1768 decides which job each pin has.",
+         "lessons": [
+          "2.1",
+          "2.2"
+         ]
+        },
+        {
+         "label": "Step 2 · Registers",
+         "title": "The GPIO registers, bit by bit",
+         "desc": "Every register you need to drive and read a pin, with its address and reset value.",
+         "lessons": [
+          "2.3",
+          "2.4"
+         ]
+        },
+        {
+         "label": "Step 3 · Flowchart",
+         "title": "Plan the program first",
+         "desc": "Draw each task as a flowchart, then turn every box into C.",
+         "lessons": [
+          "2.5",
+          "2.6"
+         ]
+        },
+        {
+         "label": "Step 4 · Practical",
+         "title": "Build it in the simulator",
+         "desc": "Write the firmware, run it on the simulated LPC1768 and pass the checks.",
+         "lessons": [
+          "2.7",
+          "2.8"
+         ]
+        }
+       ],
+       "registers": [
+        "PINSEL",
+        "PINMODE",
+        "FIODIR",
+        "FIOPIN",
+        "FIOSET",
+        "FIOCLR",
+        "FIOMASK"
+       ],
+       "registerMap": {
+        "title": "Open the GPIO register map →",
+        "href": "/reference/"
+       },
+       "downloads": [
+        {
+         "title": "GPIO notes",
+         "kind": "PDF"
+        },
+        {
+         "title": "Register cheat sheet",
+         "kind": "PDF"
+        },
+        {
+         "title": "Lab starter code",
+         "kind": "ZIP"
+        }
+       ],
+       "after": "You can configure any LPC1768 pin, drive LEDs and read buttons without a library.",
+       "reference": {
+        "title": "GPIO reference",
+        "href": "/reference/"
+       }
+      },
+      {
+       "n": 3,
+       "slug": "interrupts",
+       "title": "Interrupts: NVIC and EINT",
+       "free": false,
+       "desc": "Priorities, EINT0 to EINT3, GPIO interrupts and a handler that clears its flag.",
+       "lessons": [
+        {
+         "n": "3.1",
+         "title": "What an interrupt is",
+         "type": "video",
+         "minutes": 11,
+         "preview": true
+        },
+        {
+         "n": "3.2",
+         "title": "The NVIC: priorities and pending",
+         "type": "video",
+         "minutes": 12
+        },
+        {
+         "n": "3.3",
+         "title": "EXTINT, EXTMODE and EXTPOLAR",
+         "type": "video",
+         "minutes": 13
+        },
+        {
+         "n": "3.4",
+         "title": "GPIO interrupts: IO0IntEnF and IO2IntClr",
+         "type": "video",
+         "minutes": 12
+        },
+        {
+         "n": "3.5",
+         "title": "Handler flow: clear, count, return",
+         "type": "video",
+         "minutes": 8
+        },
+        {
+         "n": "3.6",
+         "title": "Lab: count button presses with EINT0",
+         "type": "lab",
+         "minutes": 15
+        },
+        {
+         "n": "3.7",
+         "title": "Module test: interrupt-driven traffic light",
+         "type": "lab",
+         "minutes": 25
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Part 2 · Timing and analog",
+     "modules": [
+      {
+       "n": 4,
+       "slug": "timers",
+       "title": "Timers: TIM0 to TIM3",
+       "free": false,
+       "desc": "Prescaler, match registers, capture inputs and accurate delays.",
+       "lessons": [
+        {
+         "n": "4.1",
+         "title": "How a timer counts",
+         "type": "video",
+         "minutes": 10
+        },
+        {
+         "n": "4.2",
+         "title": "Match and capture",
+         "type": "video",
+         "minutes": 11
+        },
+        {
+         "n": "4.3",
+         "title": "TCR, PR and TC",
+         "type": "video",
+         "minutes": 12
+        },
+        {
+         "n": "4.4",
+         "title": "MR0, MCR and the match interrupt",
+         "type": "video",
+         "minutes": 13
+        },
+        {
+         "n": "4.5",
+         "title": "A delay_ms() from a flowchart",
+         "type": "video",
+         "minutes": 8
+        },
+        {
+         "n": "4.6",
+         "title": "Measuring a pulse with capture",
+         "type": "video",
+         "minutes": 9
+        },
+        {
+         "n": "4.7",
+         "title": "Lab: 1 Hz blink with Timer0",
+         "type": "lab",
+         "minutes": 15
+        },
+        {
+         "n": "4.8",
+         "title": "Module test: HC-SR04 distance meter",
+         "type": "lab",
+         "minutes": 25
+        }
+       ]
+      },
+      {
+       "n": 5,
+       "slug": "pwm",
+       "title": "PWM1",
+       "free": false,
+       "desc": "Single-edge PWM for LED brightness and a servo.",
+       "lessons": [
+        {
+         "n": "5.1",
+         "title": "What PWM is",
+         "type": "video",
+         "minutes": 10
+        },
+        {
+         "n": "5.2",
+         "title": "PWM1MR0 and the period",
+         "type": "video",
+         "minutes": 12
+        },
+        {
+         "n": "5.3",
+         "title": "PWM1PCR and PWM1LER",
+         "type": "video",
+         "minutes": 11
+        },
+        {
+         "n": "5.4",
+         "title": "Fading an LED, step by step",
+         "type": "video",
+         "minutes": 8
+        },
+        {
+         "n": "5.5",
+         "title": "Lab: LED brightness",
+         "type": "lab",
+         "minutes": 15
+        },
+        {
+         "n": "5.6",
+         "title": "Module test: servo sweep",
+         "type": "lab",
+         "minutes": 25
+        }
+       ]
+      },
+      {
+       "n": 6,
+       "slug": "adc-dac",
+       "title": "ADC and DAC",
+       "free": false,
+       "desc": "12-bit ADC readings from a potentiometer and a DAC waveform on the oscilloscope.",
+       "lessons": [
+        {
+         "n": "6.1",
+         "title": "How the ADC samples",
+         "type": "video",
+         "minutes": 11
+        },
+        {
+         "n": "6.2",
+         "title": "Reference voltage and resolution",
+         "type": "video",
+         "minutes": 9
+        },
+        {
+         "n": "6.3",
+         "title": "AD0CR and AD0GDR",
+         "type": "video",
+         "minutes": 13
+        },
+        {
+         "n": "6.4",
+         "title": "DACR and the output pin",
+         "type": "video",
+         "minutes": 10
+        },
+        {
+         "n": "6.5",
+         "title": "Reading and averaging, as a flowchart",
+         "type": "video",
+         "minutes": 8
+        },
+        {
+         "n": "6.6",
+         "title": "Lab: read a potentiometer",
+         "type": "lab",
+         "minutes": 15
+        },
+        {
+         "n": "6.7",
+         "title": "Module test: DAC sine wave on the oscilloscope",
+         "type": "lab",
+         "minutes": 25
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Part 3 · Serial communication",
+     "modules": [
+      {
+       "n": 7,
+       "slug": "uart",
+       "title": "UART0 to UART3",
+       "free": false,
+       "desc": "Baud rate from PCLK, FIFOs, and talking to the Serial Monitor.",
+       "lessons": [
+        {
+         "n": "7.1",
+         "title": "How serial data travels",
+         "type": "video",
+         "minutes": 11
+        },
+        {
+         "n": "7.2",
+         "title": "Baud rate and frames",
+         "type": "video",
+         "minutes": 10
+        },
+        {
+         "n": "7.3",
+         "title": "U0LCR, U0DLL and U0DLM",
+         "type": "video",
+         "minutes": 13
+        },
+        {
+         "n": "7.4",
+         "title": "U0THR, U0RBR and U0LSR",
+         "type": "video",
+         "minutes": 12
+        },
+        {
+         "n": "7.5",
+         "title": "Send a string, as a flowchart",
+         "type": "video",
+         "minutes": 8
+        },
+        {
+         "n": "7.6",
+         "title": "Lab: hello over UART0",
+         "type": "lab",
+         "minutes": 15
+        },
+        {
+         "n": "7.7",
+         "title": "Module test: a command line over UART",
+         "type": "lab",
+         "minutes": 25
+        }
+       ]
+      },
+      {
+       "n": 8,
+       "slug": "i2c",
+       "title": "I²C0 to I²C2",
+       "free": false,
+       "desc": "Master mode, scanning the bus and reading a real sensor.",
+       "lessons": [
+        {
+         "n": "8.1",
+         "title": "How I²C works",
+         "type": "video",
+         "minutes": 12
+        },
+        {
+         "n": "8.2",
+         "title": "Start, address, ACK and stop",
+         "type": "video",
+         "minutes": 11
+        },
+        {
+         "n": "8.3",
+         "title": "I2C0CONSET and I2C0CONCLR",
+         "type": "video",
+         "minutes": 13
+        },
+        {
+         "n": "8.4",
+         "title": "I2C0STAT and the state machine",
+         "type": "video",
+         "minutes": 14
+        },
+        {
+         "n": "8.5",
+         "title": "Write a byte, as a flowchart",
+         "type": "video",
+         "minutes": 9
+        },
+        {
+         "n": "8.6",
+         "title": "Read a register, as a flowchart",
+         "type": "video",
+         "minutes": 9
+        },
+        {
+         "n": "8.7",
+         "title": "Lab: scan the bus",
+         "type": "lab",
+         "minutes": 15
+        },
+        {
+         "n": "8.8",
+         "title": "Module test: read a BME280",
+         "type": "lab",
+         "minutes": 25
+        }
+       ]
+      },
+      {
+       "n": 9,
+       "slug": "spi",
+       "title": "SPI with SSP0 and SSP1",
+       "free": false,
+       "desc": "A shift register, a display and flash memory over SSP.",
+       "lessons": [
+        {
+         "n": "9.1",
+         "title": "How SPI works",
+         "type": "video",
+         "minutes": 11
+        },
+        {
+         "n": "9.2",
+         "title": "Clock polarity and phase",
+         "type": "video",
+         "minutes": 10
+        },
+        {
+         "n": "9.3",
+         "title": "SSP0CR0 and SSP0CR1",
+         "type": "video",
+         "minutes": 12
+        },
+        {
+         "n": "9.4",
+         "title": "SSP0DR and SSP0SR",
+         "type": "video",
+         "minutes": 11
+        },
+        {
+         "n": "9.5",
+         "title": "Shift out a byte, as a flowchart",
+         "type": "video",
+         "minutes": 8
+        },
+        {
+         "n": "9.6",
+         "title": "Drive a 74HC595, as a flowchart",
+         "type": "video",
+         "minutes": 9
+        },
+        {
+         "n": "9.7",
+         "title": "Lab: 8 LEDs on a 74HC595",
+         "type": "lab",
+         "minutes": 15
+        },
+        {
+         "n": "9.8",
+         "title": "Module test: TFT colour bars",
+         "type": "lab",
+         "minutes": 25
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Part 4 · Moving data",
+     "modules": [
+      {
+       "n": 10,
+       "slug": "dma",
+       "title": "GPDMA",
+       "free": false,
+       "desc": "DMA channels moving ADC and SPI data without the CPU.",
+       "lessons": [
+        {
+         "n": "10.1",
+         "title": "What DMA does",
+         "type": "video",
+         "minutes": 11
+        },
+        {
+         "n": "10.2",
+         "title": "Channels, requests and linked lists",
+         "type": "video",
+         "minutes": 12
+        },
+        {
+         "n": "10.3",
+         "title": "DMACCxSrcAddr and DMACCxDestAddr",
+         "type": "video",
+         "minutes": 12
+        },
+        {
+         "n": "10.4",
+         "title": "DMACCxControl and DMACCxConfig",
+         "type": "video",
+         "minutes": 13
+        },
+        {
+         "n": "10.5",
+         "title": "Memory to memory, as a flowchart",
+         "type": "video",
+         "minutes": 8
+        },
+        {
+         "n": "10.6",
+         "title": "Lab: copy a buffer with DMA",
+         "type": "lab",
+         "minutes": 15
+        },
+        {
+         "n": "10.7",
+         "title": "Module test: ADC samples to memory",
+         "type": "lab",
+         "minutes": 25
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "outcomes": [
+    "Run the core at 100 MHz from PLL0",
+    "Drive pins, read buttons and handle interrupts",
+    "Make delays, PWM and analog signals",
+    "Talk to sensors over UART, I²C and SPI"
+   ],
+   "before": {
+    "text": "Basic C, and knowing what a resistor and an LED do. No board needed: everything runs in the simulator.",
+    "links": [
+     {
+      "title": "Embedded C for microcontrollers",
+      "course": "embedded-c"
+     },
+     {
+      "title": "Electronics for embedded engineers",
+      "course": "electronics"
+     }
+    ]
+   },
+   "boardCard": {
+    "img": "board-lpc1768.png",
+    "alt": "NXP LPC1768 development board",
+    "rows": [
+     [
+      "Core",
+      "Arm Cortex-M3"
+     ],
+     [
+      "Clock",
+      "up to 100 MHz"
+     ],
+     [
+      "Memory",
+      "512 KB flash, 64 KB RAM"
+     ]
+    ]
+   },
+   "unlock": "Unlock all modules · [YOUR PRICE]",
+   "short": "LPC1768"
+  },
+  {
+   "slug": "stm32-blue-pill",
+   "title": "STM32 Blue Pill from the registers up",
+   "cat": "stm32",
+   "price": "Free to start",
+   "level": "All levels",
+   "board": "STM32 Blue Pill",
+   "cover": "course-stm32-blue-pill.png",
+   "card": "RCC, GPIO, EXTI, timers, PWM, USART, ADC and I²C on the STM32F103. One module per peripheral.",
+   "lessons": 71,
+   "labs": 18
+  },
+  {
+   "slug": "embedded-c",
+   "title": "Embedded C for microcontrollers",
+   "cat": "c",
+   "price": "Free",
+   "level": "Beginner",
+   "board": "Any board",
+   "cover": "course-embedded-c.png",
+   "card": "Bit masks, volatile, pointers to registers, structs and fixed-width types: the C behind every register-level lab.",
+   "lessons": 28,
+   "labs": 10
+  },
+  {
+   "slug": "electronics",
+   "title": "Electronics for embedded engineers",
+   "cat": "elec",
+   "price": "Free",
+   "level": "Beginner",
+   "board": "Any board",
+   "cover": "course-electronics.png",
+   "card": "Ohm’s law, LED resistors, pull-ups, buttons, transistors as switches and how to read a datasheet.",
+   "lessons": 24,
+   "labs": 8
+  },
+  {
+   "slug": "serial-protocols",
+   "title": "Serial protocols: UART, I²C and SPI",
+   "cat": "proto",
+   "price": "Paid",
+   "level": "Intermediate",
+   "board": "STM32 and LPC1768",
+   "cover": "course-serial-protocols.png",
+   "card": "Read real frames on the logic analyzer, then write a driver for each bus yourself.",
+   "lessons": 26,
+   "labs": 9
+  },
+  {
+   "slug": "projects",
+   "title": "Projects: displays, keypads and sensors",
+   "cat": "proj",
+   "price": "Paid",
+   "level": "Intermediate",
+   "board": "STM32 Blue Pill",
+   "cover": "course-projects.png",
+   "card": "LCD 16×2, a 4×4 keypad, 7-segment digits, an OLED and a BME280, each built as a full project.",
+   "lessons": 18,
+   "labs": 6
+  }
+ ],
+ "shortLabs": [
+  {
+   "tag": "GPIO",
+   "title": "Blink P1.18 with registers only",
+   "board": "NXP LPC1768",
+   "problem": "lpc-blink-p118"
+  },
+  {
+   "tag": "UART",
+   "title": "Hello over UART0 at 9600 baud",
+   "board": "NXP LPC1768",
+   "problem": "lpc-uart0-hello"
+  },
+  {
+   "tag": "GPIO",
+   "title": "Blink PC13 with registers only",
+   "board": "STM32 Blue Pill",
+   "problem": "bp-blink-pc13"
+  },
+  {
+   "tag": "Timers",
+   "title": "A millisecond clock with SysTick",
+   "board": "STM32 Blue Pill",
+   "problem": "bp-systick-ms"
+  }
+ ]
+}

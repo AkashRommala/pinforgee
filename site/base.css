@@ -1,0 +1,21 @@
+/* PinForge website: rules every page shares (the colours are in theme.css above) */
+html,body{margin:0}
+[hidden]{display:none!important}
+html[data-pf-theme="dark"] .pf-moon,html:not([data-pf-theme="dark"]) .pf-sun{display:none}
+.pf-next{background:var(--vf4f7f5);border-radius:10px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--v0e6b4f);outline-offset:2px}
+#pf-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:50;max-width:calc(100vw - 32px);box-sizing:border-box;padding:12px 18px;border-radius:10px;background:var(--v10201a);color:var(--vffffff);font:500 14px/1.4 Inter,system-ui,sans-serif;box-shadow:0 10px 30px rgba(var(--shrgb),.28);transition:opacity .2s,transform .2s}
+#pf-toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){#pf-toast{transition:none}}
+
+/* New project dialog on small screens */
+@media (max-width: 760px) {
+  .pf-boards { grid-template-columns: 1fr !important; }
+  .pf-dlg { padding: 20px 16px !important; }
+}
+
+/* phones: let wide design blocks shrink and keep big headings inside the screen */
+@media (max-width: 600px) {
+  .pf-body h1 { font-size: 34px !important; letter-spacing: -.6px !important; }
+  .pf-body [style*="flex: 1 1"], .pf-body [style*="flex: 999 1"] { min-width: 0; }
+}
